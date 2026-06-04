@@ -1,0 +1,271 @@
+2026-05-28 16:02:40,124{GMT}	INFO	[jepsen test runner] jepsen.core: Command line:
+lein run test -w broadcast --bin ./run-node.sh --node-count 1 --time-limit 5 --rate 5
+2026-05-28 16:02:40,206{GMT}	INFO	[jepsen test runner] jepsen.core: Running test:
+{:args []
+ :remote
+ #jepsen.control.retry.Remote{:remote #jepsen.control.scp.Remote{:cmd-remote #jepsen.control.sshj.SSHJRemote{:concurrency-limit 6,
+                                                                                                             :conn-spec nil,
+                                                                                                             :client nil,
+                                                                                                             :semaphore nil},
+                                                                 :conn-spec nil},
+                              :conn nil}
+ :log-net-send false
+ :node-count 1
+ :availability nil
+ :max-txn-length 4
+ :concurrency 1
+ :db
+ #object[maelstrom.db$db$reify__16612
+         "0x4b954cbb"
+         "maelstrom.db$db$reify__16612@4b954cbb"]
+ :max-writes-per-key 16
+ :leave-db-running? false
+ :name "broadcast"
+ :logging-json? false
+ :start-time
+ #object[org.joda.time.DateTime "0x37a5ac85" "2026-05-28T16:02:40.099+03:00"]
+ :nemesis-interval 10
+ :net
+ #object[maelstrom.net$jepsen_net$reify__15721
+         "0x5d4f0fd5"
+         "maelstrom.net$jepsen_net$reify__15721@5d4f0fd5"]
+ :client
+ #object[maelstrom.workload.broadcast$client$reify__17142
+         "0x2092b072"
+         "maelstrom.workload.broadcast$client$reify__17142@2092b072"]
+ :barrier
+ #object[java.util.concurrent.CyclicBarrier
+         "0x504521ae"
+         "java.util.concurrent.CyclicBarrier@504521ae"]
+ :log-stderr false
+ :pure-generators true
+ :ssh {:dummy? true}
+ :rate 5.0
+ :checker
+ #object[jepsen.checker$compose$reify__11089
+         "0x4a9e6ea7"
+         "jepsen.checker$compose$reify__11089@4a9e6ea7"]
+ :argv
+ ("test"
+  "-w"
+  "broadcast"
+  "--bin"
+  "./run-node.sh"
+  "--node-count"
+  "1"
+  "--time-limit"
+  "5"
+  "--rate"
+  "5")
+ :nemesis
+ (jepsen.nemesis.ReflCompose
+  {:fm {:start-partition 0,
+        :stop-partition 0,
+        :kill 1,
+        :start 1,
+        :pause 1,
+        :resume 1},
+   :nemeses [#unprintable "jepsen.nemesis.combined$partition_nemesis$reify__16905@6f8af186"
+             #unprintable "jepsen.nemesis.combined$db_nemesis$reify__16886@5aaecd25"]})
+ :nodes ["n0"]
+ :test-count 1
+ :latency {:mean 0, :dist :constant}
+ :bin "./run-node.sh"
+ :generator
+ #object[jepsen.util.Forgettable
+         "0x578036a2"
+         ((jepsen.generator.Synchronize
+           {:gen (jepsen.generator.TimeLimit
+                  {:limit 5000000000,
+                   :cutoff nil,
+                   :gen (jepsen.generator.Any
+                         {:gens [(jepsen.generator.OnThreads
+                                  {:f #{:nemesis},
+                                   :context-filter #object[jepsen.generator.context$make_thread_filter$lazy_filter__12077
+                                                           "0x78fb4f7f"
+                                                           "jepsen.generator.context$make_thread_filter$lazy_filter__12077@78fb4f7f"],
+                                   :gen nil})
+                                 (jepsen.generator.OnThreads
+                                  {:f #jepsen.generator.context.AllBut{:element :nemesis},
+                                   :context-filter #object[jepsen.generator.context$make_thread_filter$lazy_filter__12077
+                                                           "0x6a7c1725"
+                                                           "jepsen.generator.context$make_thread_filter$lazy_filter__12077@6a7c1725"],
+                                   :gen (jepsen.generator.Stagger
+                                         {:dt 400000000,
+                                          :next-time nil,
+                                          :gen (jepsen.generator.Mix
+                                                {:i 1,
+                                                 :gens [({:f :broadcast,
+                                                          :value 0}
+                                                         {:f :broadcast,
+                                                          :value 1}
+                                                         {:f :broadcast,
+                                                          :value 2}
+                                                         {:f :broadcast,
+                                                          :value 3}
+                                                         {:f :broadcast,
+                                                          :value 4}
+                                                         {:f :broadcast,
+                                                          :value 5}
+                                                         {:f :broadcast,
+                                                          :value 6}
+                                                         {:f :broadcast,
+                                                          :value 7}
+                                                         ...)
+                                                        ({:f :read}
+                                                         {:f :read}
+                                                         {:f :read}
+                                                         {:f :read}
+                                                         {:f :read}
+                                                         {:f :read}
+                                                         {:f :read}
+                                                         {:f :read}
+                                                         ...)]})})})]})})})
+          (jepsen.generator.Synchronize
+           {:gen (jepsen.generator.OnThreads
+                  {:f #{:nemesis},
+                   :context-filter #object[jepsen.generator.context$make_thread_filter$lazy_filter__12077
+                                           "0x65e4ee59"
+                                           "jepsen.generator.context$make_thread_filter$lazy_filter__12077@65e4ee59"],
+                   :gen ()})})
+          (jepsen.generator.Synchronize
+           {:gen {:type :log, :value "Waiting for recovery..."}})
+          (jepsen.generator.Synchronize {:gen {:type :sleep, :value 10}})
+          (jepsen.generator.Synchronize
+           {:gen (jepsen.generator.OnThreads
+                  {:f #jepsen.generator.context.AllBut{:element :nemesis},
+                   :context-filter #object[jepsen.generator.context$make_thread_filter$lazy_filter__12077
+                                           "0x4746d52d"
+                                           "jepsen.generator.context$make_thread_filter$lazy_filter__12077@4746d52d"],
+                   :gen (jepsen.generator.EachThread
+                         {:fresh-gen {:f :read, :final? true},
+                          :context-filters #object[clojure.core$promise$reify__8621
+                                                   "0x4d0927df"
+                                                   {:status :pending, :val nil}],
+                          :gens {}})})}))]
+ :log-net-recv false
+ :os
+ #object[maelstrom.net$jepsen_os$reify__15724
+         "0x1b0e81b3"
+         "maelstrom.net$jepsen_os$reify__15724@1b0e81b3"]
+ :time-limit 5
+ :workload :broadcast
+ :consistency-models [:strict-serializable]
+ :topology :grid}
+
+2026-05-28 16:02:41,907{GMT}	INFO	[jepsen node n0] maelstrom.net: Starting Maelstrom network
+2026-05-28 16:02:41,908{GMT}	INFO	[jepsen test runner] jepsen.db: Tearing down DB
+2026-05-28 16:02:41,910{GMT}	INFO	[jepsen test runner] jepsen.db: Setting up DB
+2026-05-28 16:02:41,912{GMT}	INFO	[jepsen node n0] maelstrom.service: Starting services: (lin-kv lin-tso lww-kv seq-kv)
+2026-05-28 16:02:41,914{GMT}	INFO	[jepsen node n0] maelstrom.db: Setting up n0
+2026-05-28 16:02:41,915{GMT}	INFO	[jepsen node n0] maelstrom.process: launching ./run-node.sh []
+2026-05-28 16:02:41,950{GMT}	INFO	[jepsen test runner] jepsen.core: Relative time begins now
+2026-05-28 16:02:41,969{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-28 16:02:41,973{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[]
+2026-05-28 16:02:42,168{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:broadcast	0
+2026-05-28 16:02:42,172{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:broadcast	0
+2026-05-28 16:02:42,537{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-28 16:02:42,541{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0]
+2026-05-28 16:02:42,735{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-28 16:02:42,740{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0]
+2026-05-28 16:02:43,013{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-28 16:02:43,016{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0]
+2026-05-28 16:02:43,103{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-28 16:02:43,105{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0]
+2026-05-28 16:02:43,365{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:broadcast	1
+2026-05-28 16:02:43,369{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:broadcast	1
+2026-05-28 16:02:43,724{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-28 16:02:43,728{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1]
+2026-05-28 16:02:43,764{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:broadcast	2
+2026-05-28 16:02:43,766{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:broadcast	2
+2026-05-28 16:02:44,147{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-28 16:02:44,151{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1 2]
+2026-05-28 16:02:44,383{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:broadcast	3
+2026-05-28 16:02:44,388{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:broadcast	3
+2026-05-28 16:02:44,556{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-28 16:02:44,560{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1 2 3]
+2026-05-28 16:02:44,581{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:broadcast	4
+2026-05-28 16:02:44,585{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:broadcast	4
+2026-05-28 16:02:44,701{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:broadcast	5
+2026-05-28 16:02:44,705{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:broadcast	5
+2026-05-28 16:02:44,897{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-28 16:02:44,900{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1 2 3 4 5]
+2026-05-28 16:02:45,228{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-28 16:02:45,231{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1 2 3 4 5]
+2026-05-28 16:02:45,487{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:broadcast	6
+2026-05-28 16:02:45,490{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:broadcast	6
+2026-05-28 16:02:45,733{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:broadcast	7
+2026-05-28 16:02:45,735{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:broadcast	7
+2026-05-28 16:02:45,885{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-28 16:02:45,889{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1 2 3 4 5 6 7]
+2026-05-28 16:02:46,100{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:broadcast	8
+2026-05-28 16:02:46,102{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:broadcast	8
+2026-05-28 16:02:46,142{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-28 16:02:46,145{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1 2 3 4 5 6 7 8]
+2026-05-28 16:02:46,484{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:broadcast	9
+2026-05-28 16:02:46,488{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:broadcast	9
+2026-05-28 16:02:46,690{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:broadcast	10
+2026-05-28 16:02:46,694{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:broadcast	10
+2026-05-28 16:02:46,732{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-28 16:02:46,737{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10]
+2026-05-28 16:02:46,920{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:broadcast	11
+2026-05-28 16:02:46,925{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:broadcast	11
+2026-05-28 16:02:46,928{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-28 16:02:46,930{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11]
+2026-05-28 16:02:46,930{GMT}	INFO	[jepsen worker 0] jepsen.generator.interpreter: Waiting for recovery...
+2026-05-28 16:02:56,932{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-28 16:02:56,936{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11]
+2026-05-28 16:02:56,952{GMT}	INFO	[jepsen test runner] jepsen.core: Run complete, writing
+2026-05-28 16:02:56,999{GMT}	INFO	[jepsen node n0] maelstrom.db: Tearing down n0
+2026-05-28 16:02:58,920{GMT}	INFO	[jepsen node n0] maelstrom.net: Shutting down Maelstrom network
+2026-05-28 16:02:58,921{GMT}	INFO	[jepsen test runner] jepsen.core: Analyzing...
+2026-05-28 16:02:59,262{GMT}	INFO	[jepsen test runner] jepsen.core: Analysis complete
+2026-05-28 16:02:59,272{GMT}	INFO	[jepsen results] jepsen.store: Wrote /home/vlad/dist-sys-rb/store/broadcast/20260528T160240.099+0300/results.edn
+2026-05-28 16:02:59,287{GMT}	INFO	[jepsen test runner] jepsen.core: {:perf {:latency-graph {:valid? true},
+        :rate-graph {:valid? true},
+        :valid? true},
+ :timeline {:valid? true},
+ :exceptions {:valid? true},
+ :stats {:valid? true,
+         :count 27,
+         :ok-count 27,
+         :fail-count 0,
+         :info-count 0,
+         :by-f {:broadcast {:valid? true,
+                            :count 12,
+                            :ok-count 12,
+                            :fail-count 0,
+                            :info-count 0},
+                :read {:valid? true,
+                       :count 15,
+                       :ok-count 15,
+                       :fail-count 0,
+                       :info-count 0}}},
+ :availability {:valid? true, :ok-fraction 1.0},
+ :net {:all {:send-count 58,
+             :recv-count 58,
+             :msg-count 58,
+             :msgs-per-op 2.148148},
+       :clients {:send-count 58, :recv-count 58, :msg-count 58},
+       :servers {:send-count 0,
+                 :recv-count 0,
+                 :msg-count 0,
+                 :msgs-per-op 0.0},
+       :valid? true},
+ :workload {:worst-stale (),
+            :duplicated-count 0,
+            :valid? true,
+            :lost-count 0,
+            :lost (),
+            :stable-count 12,
+            :stale-count 0,
+            :stale (),
+            :never-read-count 0,
+            :stable-latencies {0 0, 0.5 0, 0.95 0, 0.99 0, 1 0},
+            :attempt-count 12,
+            :never-read (),
+            :duplicated {}},
+ :valid? true}
+
+
+Everything looks good! ヽ(‘ー`)ノ

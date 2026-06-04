@@ -1,0 +1,962 @@
+2026-05-27 17:50:39,378{GMT}	INFO	[jepsen test runner] jepsen.core: Command line:
+lein run test -w broadcast --bin ./run-node.sh --node-count 5 --time-limit 20 --rate 20 --latency 10 --log-stderr
+2026-05-27 17:50:39,457{GMT}	INFO	[jepsen test runner] jepsen.core: Running test:
+{:args []
+ :remote
+ #jepsen.control.retry.Remote{:remote #jepsen.control.scp.Remote{:cmd-remote #jepsen.control.sshj.SSHJRemote{:concurrency-limit 6,
+                                                                                                             :conn-spec nil,
+                                                                                                             :client nil,
+                                                                                                             :semaphore nil},
+                                                                 :conn-spec nil},
+                              :conn nil}
+ :log-net-send false
+ :node-count 5
+ :availability nil
+ :max-txn-length 4
+ :concurrency 5
+ :db
+ #object[maelstrom.db$db$reify__16612
+         "0xbec2d81"
+         "maelstrom.db$db$reify__16612@bec2d81"]
+ :max-writes-per-key 16
+ :leave-db-running? false
+ :name "broadcast"
+ :logging-json? false
+ :start-time
+ #object[org.joda.time.DateTime "0x5d4f0fd5" "2026-05-27T17:50:39.346+03:00"]
+ :nemesis-interval 10
+ :net
+ #object[maelstrom.net$jepsen_net$reify__15721
+         "0x2092b072"
+         "maelstrom.net$jepsen_net$reify__15721@2092b072"]
+ :client
+ #object[maelstrom.workload.broadcast$client$reify__17142
+         "0x504521ae"
+         "maelstrom.workload.broadcast$client$reify__17142@504521ae"]
+ :barrier
+ #object[java.util.concurrent.CyclicBarrier
+         "0x4a9e6ea7"
+         "java.util.concurrent.CyclicBarrier@4a9e6ea7"]
+ :log-stderr true
+ :pure-generators true
+ :ssh {:dummy? true}
+ :rate 20.0
+ :checker
+ #object[jepsen.checker$compose$reify__11089
+         "0x6f8af186"
+         "jepsen.checker$compose$reify__11089@6f8af186"]
+ :argv
+ ("test"
+  "-w"
+  "broadcast"
+  "--bin"
+  "./run-node.sh"
+  "--node-count"
+  "5"
+  "--time-limit"
+  "20"
+  "--rate"
+  "20"
+  "--latency"
+  "10"
+  "--log-stderr")
+ :nemesis
+ (jepsen.nemesis.ReflCompose
+  {:fm {:start-partition 0,
+        :stop-partition 0,
+        :kill 1,
+        :start 1,
+        :pause 1,
+        :resume 1},
+   :nemeses [#unprintable "jepsen.nemesis.combined$partition_nemesis$reify__16905@5aaecd25"
+             #unprintable "jepsen.nemesis.combined$db_nemesis$reify__16886@239fdf8f"]})
+ :nodes ["n0" "n1" "n2" "n3" "n4"]
+ :test-count 1
+ :latency {:mean 10, :dist :constant}
+ :bin "./run-node.sh"
+ :generator
+ #object[jepsen.util.Forgettable
+         "0x36cc6055"
+         ((jepsen.generator.Synchronize
+           {:gen (jepsen.generator.TimeLimit
+                  {:limit 20000000000,
+                   :cutoff nil,
+                   :gen (jepsen.generator.Any
+                         {:gens [(jepsen.generator.OnThreads
+                                  {:f #{:nemesis},
+                                   :context-filter #object[jepsen.generator.context$make_thread_filter$lazy_filter__12077
+                                                           "0x6a7c1725"
+                                                           "jepsen.generator.context$make_thread_filter$lazy_filter__12077@6a7c1725"],
+                                   :gen nil})
+                                 (jepsen.generator.OnThreads
+                                  {:f #jepsen.generator.context.AllBut{:element :nemesis},
+                                   :context-filter #object[jepsen.generator.context$make_thread_filter$lazy_filter__12077
+                                                           "0x756476a3"
+                                                           "jepsen.generator.context$make_thread_filter$lazy_filter__12077@756476a3"],
+                                   :gen (jepsen.generator.Stagger
+                                         {:dt 100000000,
+                                          :next-time nil,
+                                          :gen (jepsen.generator.Mix
+                                                {:i 1,
+                                                 :gens [({:f :broadcast,
+                                                          :value 0}
+                                                         {:f :broadcast,
+                                                          :value 1}
+                                                         {:f :broadcast,
+                                                          :value 2}
+                                                         {:f :broadcast,
+                                                          :value 3}
+                                                         {:f :broadcast,
+                                                          :value 4}
+                                                         {:f :broadcast,
+                                                          :value 5}
+                                                         {:f :broadcast,
+                                                          :value 6}
+                                                         {:f :broadcast,
+                                                          :value 7}
+                                                         ...)
+                                                        ({:f :read}
+                                                         {:f :read}
+                                                         {:f :read}
+                                                         {:f :read}
+                                                         {:f :read}
+                                                         {:f :read}
+                                                         {:f :read}
+                                                         {:f :read}
+                                                         ...)]})})})]})})})
+          (jepsen.generator.Synchronize
+           {:gen (jepsen.generator.OnThreads
+                  {:f #{:nemesis},
+                   :context-filter #object[jepsen.generator.context$make_thread_filter$lazy_filter__12077
+                                           "0x4746d52d"
+                                           "jepsen.generator.context$make_thread_filter$lazy_filter__12077@4746d52d"],
+                   :gen ()})})
+          (jepsen.generator.Synchronize
+           {:gen {:type :log, :value "Waiting for recovery..."}})
+          (jepsen.generator.Synchronize {:gen {:type :sleep, :value 10}})
+          (jepsen.generator.Synchronize
+           {:gen (jepsen.generator.OnThreads
+                  {:f #jepsen.generator.context.AllBut{:element :nemesis},
+                   :context-filter #object[jepsen.generator.context$make_thread_filter$lazy_filter__12077
+                                           "0x4d0927df"
+                                           "jepsen.generator.context$make_thread_filter$lazy_filter__12077@4d0927df"],
+                   :gen (jepsen.generator.EachThread
+                         {:fresh-gen {:f :read, :final? true},
+                          :context-filters #object[clojure.core$promise$reify__8621
+                                                   "0x1b0e81b3"
+                                                   {:status :pending, :val nil}],
+                          :gens {}})})}))]
+ :log-net-recv false
+ :os
+ #object[maelstrom.net$jepsen_os$reify__15724
+         "0x59da32ad"
+         "maelstrom.net$jepsen_os$reify__15724@59da32ad"]
+ :time-limit 20
+ :workload :broadcast
+ :consistency-models [:strict-serializable]
+ :topology :grid}
+
+2026-05-27 17:50:41,317{GMT}	INFO	[jepsen node n0] maelstrom.net: Starting Maelstrom network
+2026-05-27 17:50:41,319{GMT}	INFO	[jepsen test runner] jepsen.db: Tearing down DB
+2026-05-27 17:50:41,323{GMT}	INFO	[jepsen test runner] jepsen.db: Setting up DB
+2026-05-27 17:50:41,324{GMT}	INFO	[jepsen node n2] maelstrom.db: Setting up n2
+2026-05-27 17:50:41,325{GMT}	INFO	[jepsen node n2] maelstrom.process: launching ./run-node.sh []
+2026-05-27 17:50:41,324{GMT}	INFO	[jepsen node n3] maelstrom.db: Setting up n3
+2026-05-27 17:50:41,324{GMT}	INFO	[jepsen node n1] maelstrom.db: Setting up n1
+2026-05-27 17:50:41,324{GMT}	INFO	[jepsen node n4] maelstrom.db: Setting up n4
+2026-05-27 17:50:41,325{GMT}	INFO	[jepsen node n3] maelstrom.process: launching ./run-node.sh []
+2026-05-27 17:50:41,325{GMT}	INFO	[jepsen node n4] maelstrom.process: launching ./run-node.sh []
+2026-05-27 17:50:41,325{GMT}	INFO	[jepsen node n1] maelstrom.process: launching ./run-node.sh []
+2026-05-27 17:50:41,326{GMT}	INFO	[jepsen node n0] maelstrom.service: Starting services: (lin-kv lin-tso lww-kv seq-kv)
+2026-05-27 17:50:41,329{GMT}	INFO	[jepsen node n0] maelstrom.db: Setting up n0
+2026-05-27 17:50:41,330{GMT}	INFO	[jepsen node n0] maelstrom.process: launching ./run-node.sh []
+2026-05-27 17:50:41,373{GMT}	INFO	[n2 stderr] maelstrom.process: [APP] init node_id=n2, node_ids=['n0', 'n1', 'n2', 'n3', 'n4']
+2026-05-27 17:50:41,374{GMT}	INFO	[n1 stderr] maelstrom.process: [APP] init node_id=n1, node_ids=['n0', 'n1', 'n2', 'n3', 'n4']
+2026-05-27 17:50:41,375{GMT}	INFO	[n3 stderr] maelstrom.process: [APP] init node_id=n3, node_ids=['n0', 'n1', 'n2', 'n3', 'n4']
+2026-05-27 17:50:41,377{GMT}	INFO	[n4 stderr] maelstrom.process: [APP] init node_id=n4, node_ids=['n0', 'n1', 'n2', 'n3', 'n4']
+2026-05-27 17:50:41,383{GMT}	INFO	[n0 stderr] maelstrom.process: [APP] init node_id=n0, node_ids=['n0', 'n1', 'n2', 'n3', 'n4']
+2026-05-27 17:50:41,386{GMT}	INFO	[jepsen test runner] jepsen.core: Relative time begins now
+2026-05-27 17:50:41,393{GMT}	INFO	[n1 stderr] maelstrom.process: [APP] topology received: {'n0': ['n3', 'n1'], 'n1': ['n4', 'n2', 'n0'], 'n2': ['n1'], 'n3': ['n0', 'n4'], 'n4': ['n1', 'n3']}
+2026-05-27 17:50:41,393{GMT}	INFO	[n4 stderr] maelstrom.process: [APP] topology received: {'n0': ['n3', 'n1'], 'n1': ['n4', 'n2', 'n0'], 'n2': ['n1'], 'n3': ['n0', 'n4'], 'n4': ['n1', 'n3']}
+2026-05-27 17:50:41,393{GMT}	INFO	[n3 stderr] maelstrom.process: [APP] topology received: {'n0': ['n3', 'n1'], 'n1': ['n4', 'n2', 'n0'], 'n2': ['n1'], 'n3': ['n0', 'n4'], 'n4': ['n1', 'n3']}
+2026-05-27 17:50:41,393{GMT}	INFO	[n2 stderr] maelstrom.process: [APP] topology received: {'n0': ['n3', 'n1'], 'n1': ['n4', 'n2', 'n0'], 'n2': ['n1'], 'n3': ['n0', 'n4'], 'n4': ['n1', 'n3']}
+2026-05-27 17:50:41,394{GMT}	INFO	[n0 stderr] maelstrom.process: [APP] topology received: {'n0': ['n3', 'n1'], 'n1': ['n4', 'n2', 'n0'], 'n2': ['n1'], 'n3': ['n0', 'n4'], 'n4': ['n1', 'n3']}
+2026-05-27 17:50:41,407{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-27 17:50:41,410{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:broadcast	0
+2026-05-27 17:50:41,411{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[]
+2026-05-27 17:50:41,412{GMT}	INFO	[n1 stderr] maelstrom.process: [APP] rbBcast(0)
+2026-05-27 17:50:41,413{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbBroadcast(0) -> bebBroadcast(rbData(n1, 0))
+2026-05-27 17:50:41,413{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=0))
+2026-05-27 17:50:41,413{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=0
+2026-05-27 17:50:41,413{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=0)
+2026-05-27 17:50:41,413{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n1', 'message': 0})
+2026-05-27 17:50:41,415{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:broadcast	0
+2026-05-27 17:50:41,423{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=0))
+2026-05-27 17:50:41,423{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=0))
+2026-05-27 17:50:41,423{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=0))
+2026-05-27 17:50:41,423{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=0))
+2026-05-27 17:50:41,423{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=0
+2026-05-27 17:50:41,423{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=0
+2026-05-27 17:50:41,423{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=0
+2026-05-27 17:50:41,423{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=0)
+2026-05-27 17:50:41,424{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=0
+2026-05-27 17:50:41,424{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=0)
+2026-05-27 17:50:41,424{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=0)
+2026-05-27 17:50:41,424{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=0)
+2026-05-27 17:50:41,461{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:broadcast	1
+2026-05-27 17:50:41,466{GMT}	INFO	[n2 stderr] maelstrom.process: [APP] rbBcast(1)
+2026-05-27 17:50:41,467{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbBroadcast(1) -> bebBroadcast(rbData(n2, 1))
+2026-05-27 17:50:41,467{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=1))
+2026-05-27 17:50:41,468{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=1
+2026-05-27 17:50:41,468{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=1)
+2026-05-27 17:50:41,469{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n2', 'message': 1})
+2026-05-27 17:50:41,469{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:broadcast	1
+2026-05-27 17:50:41,477{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=1))
+2026-05-27 17:50:41,477{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=1))
+2026-05-27 17:50:41,478{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=1))
+2026-05-27 17:50:41,478{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=1
+2026-05-27 17:50:41,478{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=1))
+2026-05-27 17:50:41,478{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=1
+2026-05-27 17:50:41,478{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=1)
+2026-05-27 17:50:41,478{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=1
+2026-05-27 17:50:41,478{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=1
+2026-05-27 17:50:41,479{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=1)
+2026-05-27 17:50:41,479{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=1)
+2026-05-27 17:50:41,479{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=1)
+2026-05-27 17:50:41,510{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:broadcast	2
+2026-05-27 17:50:41,515{GMT}	INFO	[n3 stderr] maelstrom.process: [APP] rbBcast(2)
+2026-05-27 17:50:41,516{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbBroadcast(2) -> bebBroadcast(rbData(n3, 2))
+2026-05-27 17:50:41,517{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n3, rbData(origin=n3, message=2))
+2026-05-27 17:50:41,518{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n3, origin=n3, message=2
+2026-05-27 17:50:41,518{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n3, message=2)
+2026-05-27 17:50:41,519{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n3', 'message': 2})
+2026-05-27 17:50:41,519{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:broadcast	2
+2026-05-27 17:50:41,527{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n3, rbData(origin=n3, message=2))
+2026-05-27 17:50:41,527{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n3, rbData(origin=n3, message=2))
+2026-05-27 17:50:41,528{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n3, origin=n3, message=2
+2026-05-27 17:50:41,528{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n3, rbData(origin=n3, message=2))
+2026-05-27 17:50:41,528{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n3, origin=n3, message=2
+2026-05-27 17:50:41,528{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n3, rbData(origin=n3, message=2))
+2026-05-27 17:50:41,528{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n3, message=2)
+2026-05-27 17:50:41,528{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n3, origin=n3, message=2
+2026-05-27 17:50:41,528{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n3, origin=n3, message=2
+2026-05-27 17:50:41,528{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n3, message=2)
+2026-05-27 17:50:41,529{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n3, message=2)
+2026-05-27 17:50:41,529{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n3, message=2)
+2026-05-27 17:50:41,529{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:read	nil
+2026-05-27 17:50:41,535{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:read	[0 1 2]
+2026-05-27 17:50:41,548{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:broadcast	3
+2026-05-27 17:50:41,551{GMT}	INFO	[n0 stderr] maelstrom.process: [APP] rbBcast(3)
+2026-05-27 17:50:41,552{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbBroadcast(3) -> bebBroadcast(rbData(n0, 3))
+2026-05-27 17:50:41,552{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=3))
+2026-05-27 17:50:41,553{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=3
+2026-05-27 17:50:41,553{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=3)
+2026-05-27 17:50:41,554{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 3})
+2026-05-27 17:50:41,554{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:broadcast	3
+2026-05-27 17:50:41,563{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=3))
+2026-05-27 17:50:41,563{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=3))
+2026-05-27 17:50:41,563{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=3))
+2026-05-27 17:50:41,563{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=3))
+2026-05-27 17:50:41,564{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=3
+2026-05-27 17:50:41,564{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=3
+2026-05-27 17:50:41,564{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=3
+2026-05-27 17:50:41,565{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=3)
+2026-05-27 17:50:41,565{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=3)
+2026-05-27 17:50:41,565{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=3
+2026-05-27 17:50:41,565{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=3)
+2026-05-27 17:50:41,566{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=3)
+2026-05-27 17:50:41,582{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:broadcast	4
+2026-05-27 17:50:41,584{GMT}	INFO	[n0 stderr] maelstrom.process: [APP] rbBcast(4)
+2026-05-27 17:50:41,585{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbBroadcast(4) -> bebBroadcast(rbData(n0, 4))
+2026-05-27 17:50:41,586{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=4))
+2026-05-27 17:50:41,587{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=4
+2026-05-27 17:50:41,587{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=4)
+2026-05-27 17:50:41,588{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 4})
+2026-05-27 17:50:41,589{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:broadcast	4
+2026-05-27 17:50:41,596{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=4))
+2026-05-27 17:50:41,597{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=4))
+2026-05-27 17:50:41,598{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=4
+2026-05-27 17:50:41,598{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=4))
+2026-05-27 17:50:41,598{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=4))
+2026-05-27 17:50:41,598{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=4)
+2026-05-27 17:50:41,598{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=4
+2026-05-27 17:50:41,599{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=4
+2026-05-27 17:50:41,599{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=4
+2026-05-27 17:50:41,599{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=4)
+2026-05-27 17:50:41,599{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=4)
+2026-05-27 17:50:41,600{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=4)
+2026-05-27 17:50:41,610{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:broadcast	5
+2026-05-27 17:50:41,612{GMT}	INFO	[n1 stderr] maelstrom.process: [APP] rbBcast(5)
+2026-05-27 17:50:41,612{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbBroadcast(5) -> bebBroadcast(rbData(n1, 5))
+2026-05-27 17:50:41,613{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=5))
+2026-05-27 17:50:41,613{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=5
+2026-05-27 17:50:41,613{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=5)
+2026-05-27 17:50:41,613{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n1', 'message': 5})
+2026-05-27 17:50:41,614{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:broadcast	5
+2026-05-27 17:50:41,623{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=5))
+2026-05-27 17:50:41,623{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=5))
+2026-05-27 17:50:41,623{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=5))
+2026-05-27 17:50:41,624{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=5
+2026-05-27 17:50:41,624{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=5
+2026-05-27 17:50:41,624{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=5
+2026-05-27 17:50:41,624{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=5))
+2026-05-27 17:50:41,624{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=5)
+2026-05-27 17:50:41,624{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=5)
+2026-05-27 17:50:41,624{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=5
+2026-05-27 17:50:41,624{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=5)
+2026-05-27 17:50:41,624{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=5)
+2026-05-27 17:50:41,678{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:read	nil
+2026-05-27 17:50:41,683{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:read	[0 1 2 3 4 5]
+2026-05-27 17:50:41,747{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:read	nil
+2026-05-27 17:50:41,751{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:read	[0 1 2 3 4 5]
+2026-05-27 17:50:41,755{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:broadcast	6
+2026-05-27 17:50:41,756{GMT}	INFO	[n4 stderr] maelstrom.process: [APP] rbBcast(6)
+2026-05-27 17:50:41,757{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbBroadcast(6) -> bebBroadcast(rbData(n4, 6))
+2026-05-27 17:50:41,757{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n4, rbData(origin=n4, message=6))
+2026-05-27 17:50:41,757{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n4, origin=n4, message=6
+2026-05-27 17:50:41,757{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n4, message=6)
+2026-05-27 17:50:41,757{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n4', 'message': 6})
+2026-05-27 17:50:41,758{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:broadcast	6
+2026-05-27 17:50:41,767{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n4, rbData(origin=n4, message=6))
+2026-05-27 17:50:41,767{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n4, rbData(origin=n4, message=6))
+2026-05-27 17:50:41,767{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n4, origin=n4, message=6
+2026-05-27 17:50:41,767{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n4, origin=n4, message=6
+2026-05-27 17:50:41,767{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n4, rbData(origin=n4, message=6))
+2026-05-27 17:50:41,767{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n4, message=6)
+2026-05-27 17:50:41,767{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n4, rbData(origin=n4, message=6))
+2026-05-27 17:50:41,768{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n4, message=6)
+2026-05-27 17:50:41,768{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n4, origin=n4, message=6
+2026-05-27 17:50:41,768{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n4, origin=n4, message=6
+2026-05-27 17:50:41,768{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n4, message=6)
+2026-05-27 17:50:41,768{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n4, message=6)
+2026-05-27 17:50:41,778{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:broadcast	7
+2026-05-27 17:50:41,781{GMT}	INFO	[n0 stderr] maelstrom.process: [APP] rbBcast(7)
+2026-05-27 17:50:41,782{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbBroadcast(7) -> bebBroadcast(rbData(n0, 7))
+2026-05-27 17:50:41,782{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=7))
+2026-05-27 17:50:41,782{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=7
+2026-05-27 17:50:41,782{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:broadcast	7
+2026-05-27 17:50:41,782{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=7)
+2026-05-27 17:50:41,783{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 7})
+2026-05-27 17:50:41,789{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-27 17:50:41,791{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=7))
+2026-05-27 17:50:41,791{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=7))
+2026-05-27 17:50:41,791{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=7))
+2026-05-27 17:50:41,791{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=7))
+2026-05-27 17:50:41,791{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=7
+2026-05-27 17:50:41,791{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=7
+2026-05-27 17:50:41,791{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=7
+2026-05-27 17:50:41,791{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=7
+2026-05-27 17:50:41,791{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=7)
+2026-05-27 17:50:41,791{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=7)
+2026-05-27 17:50:41,791{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=7)
+2026-05-27 17:50:41,791{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=7)
+2026-05-27 17:50:41,792{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1 2 3 4 5 6 7]
+2026-05-27 17:50:41,887{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	nil
+2026-05-27 17:50:41,890{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:read	[0 1 2 3 4 5 6 7]
+2026-05-27 17:50:41,952{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:broadcast	8
+2026-05-27 17:50:41,953{GMT}	INFO	[n2 stderr] maelstrom.process: [APP] rbBcast(8)
+2026-05-27 17:50:41,953{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbBroadcast(8) -> bebBroadcast(rbData(n2, 8))
+2026-05-27 17:50:41,953{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=8))
+2026-05-27 17:50:41,953{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=8
+2026-05-27 17:50:41,953{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=8)
+2026-05-27 17:50:41,953{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n2', 'message': 8})
+2026-05-27 17:50:41,954{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:broadcast	8
+2026-05-27 17:50:41,964{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=8))
+2026-05-27 17:50:41,964{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=8))
+2026-05-27 17:50:41,964{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=8))
+2026-05-27 17:50:41,964{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=8))
+2026-05-27 17:50:41,964{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=8
+2026-05-27 17:50:41,964{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=8
+2026-05-27 17:50:41,964{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=8
+2026-05-27 17:50:41,964{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=8
+2026-05-27 17:50:41,964{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=8)
+2026-05-27 17:50:41,964{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=8)
+2026-05-27 17:50:41,964{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=8)
+2026-05-27 17:50:41,964{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=8)
+2026-05-27 17:50:41,965{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:read	nil
+2026-05-27 17:50:41,967{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:read	[0 1 2 3 4 5 6 7 8]
+2026-05-27 17:50:42,010{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:read	nil
+2026-05-27 17:50:42,010{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-27 17:50:42,012{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:read	[0 1 2 3 4 5 6 7 8]
+2026-05-27 17:50:42,012{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1 2 3 4 5 6 7 8]
+2026-05-27 17:50:42,085{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:broadcast	9
+2026-05-27 17:50:42,087{GMT}	INFO	[n0 stderr] maelstrom.process: [APP] rbBcast(9)
+2026-05-27 17:50:42,087{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbBroadcast(9) -> bebBroadcast(rbData(n0, 9))
+2026-05-27 17:50:42,087{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=9))
+2026-05-27 17:50:42,087{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=9
+2026-05-27 17:50:42,087{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=9)
+2026-05-27 17:50:42,088{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 9})
+2026-05-27 17:50:42,088{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:broadcast	9
+2026-05-27 17:50:42,098{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=9))
+2026-05-27 17:50:42,098{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=9))
+2026-05-27 17:50:42,098{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=9
+2026-05-27 17:50:42,098{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=9))
+2026-05-27 17:50:42,098{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=9))
+2026-05-27 17:50:42,098{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=9)
+2026-05-27 17:50:42,098{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=9
+2026-05-27 17:50:42,098{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=9
+2026-05-27 17:50:42,098{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=9
+2026-05-27 17:50:42,098{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=9)
+2026-05-27 17:50:42,098{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=9)
+2026-05-27 17:50:42,098{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=9)
+2026-05-27 17:50:42,116{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:broadcast	10
+2026-05-27 17:50:42,118{GMT}	INFO	[n1 stderr] maelstrom.process: [APP] rbBcast(10)
+2026-05-27 17:50:42,118{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbBroadcast(10) -> bebBroadcast(rbData(n1, 10))
+2026-05-27 17:50:42,118{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=10))
+2026-05-27 17:50:42,118{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=10
+2026-05-27 17:50:42,118{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=10)
+2026-05-27 17:50:42,119{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n1', 'message': 10})
+2026-05-27 17:50:42,119{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:broadcast	10
+2026-05-27 17:50:42,128{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=10))
+2026-05-27 17:50:42,128{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=10
+2026-05-27 17:50:42,128{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=10))
+2026-05-27 17:50:42,128{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=10))
+2026-05-27 17:50:42,129{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=10)
+2026-05-27 17:50:42,129{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=10
+2026-05-27 17:50:42,128{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=10))
+2026-05-27 17:50:42,129{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=10)
+2026-05-27 17:50:42,129{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=10
+2026-05-27 17:50:42,129{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=10
+2026-05-27 17:50:42,130{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=10)
+2026-05-27 17:50:42,130{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=10)
+2026-05-27 17:50:42,179{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:read	nil
+2026-05-27 17:50:42,182{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10]
+2026-05-27 17:50:42,278{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:read	nil
+2026-05-27 17:50:42,281{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10]
+2026-05-27 17:50:42,312{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:broadcast	11
+2026-05-27 17:50:42,314{GMT}	INFO	[n4 stderr] maelstrom.process: [APP] rbBcast(11)
+2026-05-27 17:50:42,315{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbBroadcast(11) -> bebBroadcast(rbData(n4, 11))
+2026-05-27 17:50:42,315{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n4, rbData(origin=n4, message=11))
+2026-05-27 17:50:42,315{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n4, origin=n4, message=11
+2026-05-27 17:50:42,315{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n4, message=11)
+2026-05-27 17:50:42,315{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n4', 'message': 11})
+2026-05-27 17:50:42,316{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:broadcast	11
+2026-05-27 17:50:42,325{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n4, rbData(origin=n4, message=11))
+2026-05-27 17:50:42,325{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n4, rbData(origin=n4, message=11))
+2026-05-27 17:50:42,325{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n4, rbData(origin=n4, message=11))
+2026-05-27 17:50:42,325{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n4, origin=n4, message=11
+2026-05-27 17:50:42,325{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n4, origin=n4, message=11
+2026-05-27 17:50:42,325{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n4, rbData(origin=n4, message=11))
+2026-05-27 17:50:42,325{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n4, origin=n4, message=11
+2026-05-27 17:50:42,325{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n4, message=11)
+2026-05-27 17:50:42,325{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n4, message=11)
+2026-05-27 17:50:42,325{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n4, origin=n4, message=11
+2026-05-27 17:50:42,326{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n4, message=11)
+2026-05-27 17:50:42,326{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n4, message=11)
+2026-05-27 17:50:42,394{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:broadcast	12
+2026-05-27 17:50:42,404{GMT}	INFO	[n0 stderr] maelstrom.process: [APP] rbBcast(12)
+2026-05-27 17:50:42,404{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbBroadcast(12) -> bebBroadcast(rbData(n0, 12))
+2026-05-27 17:50:42,404{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=12))
+2026-05-27 17:50:42,404{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=12
+2026-05-27 17:50:42,404{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=12)
+2026-05-27 17:50:42,404{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 12})
+2026-05-27 17:50:42,405{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:broadcast	12
+2026-05-27 17:50:42,414{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=12))
+2026-05-27 17:50:42,414{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=12))
+2026-05-27 17:50:42,414{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=12))
+2026-05-27 17:50:42,414{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=12))
+2026-05-27 17:50:42,415{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=12
+2026-05-27 17:50:42,415{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=12
+2026-05-27 17:50:42,415{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=12
+2026-05-27 17:50:42,414{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=12
+2026-05-27 17:50:42,415{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=12)
+2026-05-27 17:50:42,415{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=12)
+2026-05-27 17:50:42,415{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=12)
+2026-05-27 17:50:42,415{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=12)
+2026-05-27 17:50:42,427{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-27 17:50:42,428{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12]
+2026-05-27 17:50:42,472{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	nil
+2026-05-27 17:50:42,473{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12]
+2026-05-27 17:50:42,510{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:broadcast	13
+2026-05-27 17:50:42,512{GMT}	INFO	[n2 stderr] maelstrom.process: [APP] rbBcast(13)
+2026-05-27 17:50:42,512{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbBroadcast(13) -> bebBroadcast(rbData(n2, 13))
+2026-05-27 17:50:42,512{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=13))
+2026-05-27 17:50:42,513{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=13
+2026-05-27 17:50:42,513{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=13)
+2026-05-27 17:50:42,513{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n2', 'message': 13})
+2026-05-27 17:50:42,514{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:broadcast	13
+2026-05-27 17:50:42,523{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=13))
+2026-05-27 17:50:42,523{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=13))
+2026-05-27 17:50:42,523{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=13))
+2026-05-27 17:50:42,523{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=13))
+2026-05-27 17:50:42,523{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=13
+2026-05-27 17:50:42,523{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=13)
+2026-05-27 17:50:42,523{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=13
+2026-05-27 17:50:42,523{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=13
+2026-05-27 17:50:42,523{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=13)
+2026-05-27 17:50:42,523{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=13
+2026-05-27 17:50:42,523{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=13)
+2026-05-27 17:50:42,524{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=13)
+2026-05-27 17:50:42,528{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:broadcast	14
+2026-05-27 17:50:42,529{GMT}	INFO	[n3 stderr] maelstrom.process: [APP] rbBcast(14)
+2026-05-27 17:50:42,529{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbBroadcast(14) -> bebBroadcast(rbData(n3, 14))
+2026-05-27 17:50:42,529{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n3, rbData(origin=n3, message=14))
+2026-05-27 17:50:42,529{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n3, origin=n3, message=14
+2026-05-27 17:50:42,530{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n3, message=14)
+2026-05-27 17:50:42,530{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n3', 'message': 14})
+2026-05-27 17:50:42,531{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:broadcast	14
+2026-05-27 17:50:42,539{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n3, rbData(origin=n3, message=14))
+2026-05-27 17:50:42,539{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n3, rbData(origin=n3, message=14))
+2026-05-27 17:50:42,539{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n3, rbData(origin=n3, message=14))
+2026-05-27 17:50:42,539{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n3, origin=n3, message=14
+2026-05-27 17:50:42,540{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n3, message=14)
+2026-05-27 17:50:42,540{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n3, origin=n3, message=14
+2026-05-27 17:50:42,540{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n3, origin=n3, message=14
+2026-05-27 17:50:42,540{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n3, message=14)
+2026-05-27 17:50:42,540{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n3, message=14)
+2026-05-27 17:50:42,540{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n3, rbData(origin=n3, message=14))
+2026-05-27 17:50:42,540{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n3, origin=n3, message=14
+2026-05-27 17:50:42,540{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n3, message=14)
+2026-05-27 17:50:42,596{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:broadcast	15
+2026-05-27 17:50:42,597{GMT}	INFO	[n4 stderr] maelstrom.process: [APP] rbBcast(15)
+2026-05-27 17:50:42,597{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbBroadcast(15) -> bebBroadcast(rbData(n4, 15))
+2026-05-27 17:50:42,597{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n4, rbData(origin=n4, message=15))
+2026-05-27 17:50:42,597{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n4, origin=n4, message=15
+2026-05-27 17:50:42,598{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n4, message=15)
+2026-05-27 17:50:42,598{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n4', 'message': 15})
+2026-05-27 17:50:42,598{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:broadcast	15
+2026-05-27 17:50:42,607{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n4, rbData(origin=n4, message=15))
+2026-05-27 17:50:42,607{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n4, rbData(origin=n4, message=15))
+2026-05-27 17:50:42,607{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n4, rbData(origin=n4, message=15))
+2026-05-27 17:50:42,608{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n4, rbData(origin=n4, message=15))
+2026-05-27 17:50:42,608{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n4, origin=n4, message=15
+2026-05-27 17:50:42,608{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n4, origin=n4, message=15
+2026-05-27 17:50:42,608{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n4, message=15)
+2026-05-27 17:50:42,608{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n4, message=15)
+2026-05-27 17:50:42,608{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n4, origin=n4, message=15
+2026-05-27 17:50:42,608{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n4, message=15)
+2026-05-27 17:50:42,608{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n4, origin=n4, message=15
+2026-05-27 17:50:42,608{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n4, message=15)
+2026-05-27 17:50:42,671{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:broadcast	16
+2026-05-27 17:50:42,673{GMT}	INFO	[n0 stderr] maelstrom.process: [APP] rbBcast(16)
+2026-05-27 17:50:42,673{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbBroadcast(16) -> bebBroadcast(rbData(n0, 16))
+2026-05-27 17:50:42,674{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=16))
+2026-05-27 17:50:42,674{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=16
+2026-05-27 17:50:42,674{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=16)
+2026-05-27 17:50:42,674{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 16})
+2026-05-27 17:50:42,675{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:broadcast	16
+2026-05-27 17:50:42,683{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=16))
+2026-05-27 17:50:42,683{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=16))
+2026-05-27 17:50:42,684{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=16
+2026-05-27 17:50:42,684{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=16))
+2026-05-27 17:50:42,684{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=16))
+2026-05-27 17:50:42,684{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=16
+2026-05-27 17:50:42,684{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=16)
+2026-05-27 17:50:42,684{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=16
+2026-05-27 17:50:42,684{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=16)
+2026-05-27 17:50:42,684{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=16
+2026-05-27 17:50:42,685{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=16)
+2026-05-27 17:50:42,685{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=16)
+2026-05-27 17:50:42,748{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:broadcast	17
+2026-05-27 17:50:42,750{GMT}	INFO	[n0 stderr] maelstrom.process: [APP] rbBcast(17)
+2026-05-27 17:50:42,750{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbBroadcast(17) -> bebBroadcast(rbData(n0, 17))
+2026-05-27 17:50:42,750{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=17))
+2026-05-27 17:50:42,750{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=17
+2026-05-27 17:50:42,750{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=17)
+2026-05-27 17:50:42,751{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 17})
+2026-05-27 17:50:42,751{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:broadcast	17
+2026-05-27 17:50:42,760{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=17))
+2026-05-27 17:50:42,760{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=17))
+2026-05-27 17:50:42,760{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=17))
+2026-05-27 17:50:42,760{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=17))
+2026-05-27 17:50:42,761{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=17
+2026-05-27 17:50:42,761{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=17
+2026-05-27 17:50:42,761{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=17)
+2026-05-27 17:50:42,761{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=17)
+2026-05-27 17:50:42,761{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=17
+2026-05-27 17:50:42,761{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=17
+2026-05-27 17:50:42,761{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=17)
+2026-05-27 17:50:42,761{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=17)
+2026-05-27 17:50:42,812{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:broadcast	18
+2026-05-27 17:50:42,814{GMT}	INFO	[n1 stderr] maelstrom.process: [APP] rbBcast(18)
+2026-05-27 17:50:42,815{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbBroadcast(18) -> bebBroadcast(rbData(n1, 18))
+2026-05-27 17:50:42,815{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=18))
+2026-05-27 17:50:42,815{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=18
+2026-05-27 17:50:42,815{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=18)
+2026-05-27 17:50:42,815{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n1', 'message': 18})
+2026-05-27 17:50:42,815{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:broadcast	18
+2026-05-27 17:50:42,825{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=18))
+2026-05-27 17:50:42,825{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=18))
+2026-05-27 17:50:42,825{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=18))
+2026-05-27 17:50:42,825{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=18
+2026-05-27 17:50:42,825{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=18))
+2026-05-27 17:50:42,825{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=18)
+2026-05-27 17:50:42,825{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=18
+2026-05-27 17:50:42,825{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=18
+2026-05-27 17:50:42,825{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=18
+2026-05-27 17:50:42,825{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=18)
+2026-05-27 17:50:42,825{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=18)
+2026-05-27 17:50:42,825{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=18)
+2026-05-27 17:50:42,882{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:broadcast	19
+2026-05-27 17:50:42,883{GMT}	INFO	[n2 stderr] maelstrom.process: [APP] rbBcast(19)
+2026-05-27 17:50:42,883{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbBroadcast(19) -> bebBroadcast(rbData(n2, 19))
+2026-05-27 17:50:42,883{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=19))
+2026-05-27 17:50:42,883{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=19
+2026-05-27 17:50:42,884{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=19)
+2026-05-27 17:50:42,884{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n2', 'message': 19})
+2026-05-27 17:50:42,884{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:broadcast	19
+2026-05-27 17:50:42,893{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=19))
+2026-05-27 17:50:42,893{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=19))
+2026-05-27 17:50:42,893{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=19))
+2026-05-27 17:50:42,893{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=19))
+2026-05-27 17:50:42,893{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=19
+2026-05-27 17:50:42,894{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=19
+2026-05-27 17:50:42,894{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=19
+2026-05-27 17:50:42,894{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=19)
+2026-05-27 17:50:42,894{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=19)
+2026-05-27 17:50:42,894{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=19
+2026-05-27 17:50:42,894{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=19)
+2026-05-27 17:50:42,894{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=19)
+2026-05-27 17:50:42,972{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:broadcast	20
+2026-05-27 17:50:42,973{GMT}	INFO	[n3 stderr] maelstrom.process: [APP] rbBcast(20)
+2026-05-27 17:50:42,973{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbBroadcast(20) -> bebBroadcast(rbData(n3, 20))
+2026-05-27 17:50:42,973{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n3, rbData(origin=n3, message=20))
+2026-05-27 17:50:42,973{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n3, origin=n3, message=20
+2026-05-27 17:50:42,973{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n3, message=20)
+2026-05-27 17:50:42,973{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n3', 'message': 20})
+2026-05-27 17:50:42,974{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:broadcast	20
+2026-05-27 17:50:42,983{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n3, rbData(origin=n3, message=20))
+2026-05-27 17:50:42,983{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n3, rbData(origin=n3, message=20))
+2026-05-27 17:50:42,983{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n3, rbData(origin=n3, message=20))
+2026-05-27 17:50:42,983{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n3, origin=n3, message=20
+2026-05-27 17:50:42,983{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n3, rbData(origin=n3, message=20))
+2026-05-27 17:50:42,983{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n3, message=20)
+2026-05-27 17:50:42,983{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n3, origin=n3, message=20
+2026-05-27 17:50:42,983{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n3, origin=n3, message=20
+2026-05-27 17:50:42,983{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n3, origin=n3, message=20
+2026-05-27 17:50:42,983{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n3, message=20)
+2026-05-27 17:50:42,983{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n3, message=20)
+2026-05-27 17:50:42,984{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n3, message=20)
+2026-05-27 17:50:43,005{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:broadcast	21
+2026-05-27 17:50:43,006{GMT}	INFO	[n4 stderr] maelstrom.process: [APP] rbBcast(21)
+2026-05-27 17:50:43,006{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbBroadcast(21) -> bebBroadcast(rbData(n4, 21))
+2026-05-27 17:50:43,006{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n4, rbData(origin=n4, message=21))
+2026-05-27 17:50:43,006{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n4, origin=n4, message=21
+2026-05-27 17:50:43,006{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n4, message=21)
+2026-05-27 17:50:43,007{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n4', 'message': 21})
+2026-05-27 17:50:43,007{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:broadcast	21
+2026-05-27 17:50:43,016{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n4, rbData(origin=n4, message=21))
+2026-05-27 17:50:43,016{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n4, rbData(origin=n4, message=21))
+2026-05-27 17:50:43,016{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n4, rbData(origin=n4, message=21))
+2026-05-27 17:50:43,016{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n4, rbData(origin=n4, message=21))
+2026-05-27 17:50:43,016{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n4, origin=n4, message=21
+2026-05-27 17:50:43,016{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n4, origin=n4, message=21
+2026-05-27 17:50:43,016{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n4, message=21)
+2026-05-27 17:50:43,016{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n4, message=21)
+2026-05-27 17:50:43,016{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n4, origin=n4, message=21
+2026-05-27 17:50:43,016{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n4, origin=n4, message=21
+2026-05-27 17:50:43,017{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n4, message=21)
+2026-05-27 17:50:43,017{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n4, message=21)
+2026-05-27 17:50:43,097{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-27 17:50:43,099{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21]
+2026-05-27 17:50:43,171{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:broadcast	22
+2026-05-27 17:50:43,172{GMT}	INFO	[n0 stderr] maelstrom.process: [APP] rbBcast(22)
+2026-05-27 17:50:43,172{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbBroadcast(22) -> bebBroadcast(rbData(n0, 22))
+2026-05-27 17:50:43,172{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=22))
+2026-05-27 17:50:43,172{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=22
+2026-05-27 17:50:43,172{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=22)
+2026-05-27 17:50:43,172{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 22})
+2026-05-27 17:50:43,173{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:broadcast	22
+2026-05-27 17:50:43,177{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	nil
+2026-05-27 17:50:43,182{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=22))
+2026-05-27 17:50:43,182{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=22))
+2026-05-27 17:50:43,182{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=22))
+2026-05-27 17:50:43,182{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=22))
+2026-05-27 17:50:43,182{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=22
+2026-05-27 17:50:43,182{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=22
+2026-05-27 17:50:43,182{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=22)
+2026-05-27 17:50:43,182{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=22
+2026-05-27 17:50:43,182{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=22)
+2026-05-27 17:50:43,183{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=22
+2026-05-27 17:50:43,183{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=22)
+2026-05-27 17:50:43,183{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=22)
+2026-05-27 17:50:43,183{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22]
+2026-05-27 17:50:43,239{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:broadcast	23
+2026-05-27 17:50:43,240{GMT}	INFO	[n2 stderr] maelstrom.process: [APP] rbBcast(23)
+2026-05-27 17:50:43,240{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbBroadcast(23) -> bebBroadcast(rbData(n2, 23))
+2026-05-27 17:50:43,241{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=23))
+2026-05-27 17:50:43,241{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=23
+2026-05-27 17:50:43,241{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=23)
+2026-05-27 17:50:43,241{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n2', 'message': 23})
+2026-05-27 17:50:43,241{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:broadcast	23
+2026-05-27 17:50:43,251{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=23))
+2026-05-27 17:50:43,251{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=23))
+2026-05-27 17:50:43,251{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=23))
+2026-05-27 17:50:43,251{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=23
+2026-05-27 17:50:43,251{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=23))
+2026-05-27 17:50:43,251{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=23)
+2026-05-27 17:50:43,251{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=23
+2026-05-27 17:50:43,251{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=23
+2026-05-27 17:50:43,251{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=23)
+2026-05-27 17:50:43,251{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=23
+2026-05-27 17:50:43,251{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=23)
+2026-05-27 17:50:43,251{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=23)
+2026-05-27 17:50:43,259{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:broadcast	24
+2026-05-27 17:50:43,261{GMT}	INFO	[n3 stderr] maelstrom.process: [APP] rbBcast(24)
+2026-05-27 17:50:43,261{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbBroadcast(24) -> bebBroadcast(rbData(n3, 24))
+2026-05-27 17:50:43,261{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n3, rbData(origin=n3, message=24))
+2026-05-27 17:50:43,261{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n3, origin=n3, message=24
+2026-05-27 17:50:43,261{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n3, message=24)
+2026-05-27 17:50:43,261{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n3', 'message': 24})
+2026-05-27 17:50:43,262{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:broadcast	24
+2026-05-27 17:50:43,271{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n3, rbData(origin=n3, message=24))
+2026-05-27 17:50:43,271{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n3, rbData(origin=n3, message=24))
+2026-05-27 17:50:43,271{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n3, rbData(origin=n3, message=24))
+2026-05-27 17:50:43,271{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n3, origin=n3, message=24
+2026-05-27 17:50:43,271{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n3, origin=n3, message=24
+2026-05-27 17:50:43,271{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n3, rbData(origin=n3, message=24))
+2026-05-27 17:50:43,271{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n3, message=24)
+2026-05-27 17:50:43,271{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n3, origin=n3, message=24
+2026-05-27 17:50:43,271{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n3, origin=n3, message=24
+2026-05-27 17:50:43,271{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n3, message=24)
+2026-05-27 17:50:43,271{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n3, message=24)
+2026-05-27 17:50:43,271{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n3, message=24)
+2026-05-27 17:50:43,346{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:broadcast	25
+2026-05-27 17:50:43,347{GMT}	INFO	[n4 stderr] maelstrom.process: [APP] rbBcast(25)
+2026-05-27 17:50:43,348{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbBroadcast(25) -> bebBroadcast(rbData(n4, 25))
+2026-05-27 17:50:43,348{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n4, rbData(origin=n4, message=25))
+2026-05-27 17:50:43,348{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n4, origin=n4, message=25
+2026-05-27 17:50:43,348{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n4, message=25)
+2026-05-27 17:50:43,348{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n4', 'message': 25})
+2026-05-27 17:50:43,348{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:broadcast	25
+2026-05-27 17:50:43,357{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n4, rbData(origin=n4, message=25))
+2026-05-27 17:50:43,357{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n4, rbData(origin=n4, message=25))
+2026-05-27 17:50:43,358{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n4, origin=n4, message=25
+2026-05-27 17:50:43,358{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n4, rbData(origin=n4, message=25))
+2026-05-27 17:50:43,357{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n4, rbData(origin=n4, message=25))
+2026-05-27 17:50:43,358{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n4, message=25)
+2026-05-27 17:50:43,358{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n4, origin=n4, message=25
+2026-05-27 17:50:43,358{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n4, origin=n4, message=25
+2026-05-27 17:50:43,358{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n4, origin=n4, message=25
+2026-05-27 17:50:43,358{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n4, message=25)
+2026-05-27 17:50:43,358{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n4, message=25)
+2026-05-27 17:50:43,358{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n4, message=25)
+2026-05-27 17:50:43,400{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-27 17:50:43,404{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25]
+2026-05-27 17:50:43,459{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-27 17:50:43,463{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25]
+2026-05-27 17:50:43,499{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:broadcast	26
+2026-05-27 17:50:43,500{GMT}	INFO	[n1 stderr] maelstrom.process: [APP] rbBcast(26)
+2026-05-27 17:50:43,500{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbBroadcast(26) -> bebBroadcast(rbData(n1, 26))
+2026-05-27 17:50:43,500{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=26))
+2026-05-27 17:50:43,500{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=26
+2026-05-27 17:50:43,501{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=26)
+2026-05-27 17:50:43,501{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n1', 'message': 26})
+2026-05-27 17:50:43,501{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:broadcast	26
+2026-05-27 17:50:43,511{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=26))
+2026-05-27 17:50:43,511{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=26))
+2026-05-27 17:50:43,511{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=26
+2026-05-27 17:50:43,511{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=26
+2026-05-27 17:50:43,511{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=26)
+2026-05-27 17:50:43,511{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=26)
+2026-05-27 17:50:43,511{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=26))
+2026-05-27 17:50:43,511{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=26
+2026-05-27 17:50:43,511{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=26))
+2026-05-27 17:50:43,511{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=26)
+2026-05-27 17:50:43,511{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=26
+2026-05-27 17:50:43,511{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=26)
+2026-05-27 17:50:43,536{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:read	nil
+2026-05-27 17:50:43,537{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26]
+2026-05-27 17:50:43,581{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:read	nil
+2026-05-27 17:50:43,583{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26]
+2026-05-27 17:50:43,665{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:read	nil
+2026-05-27 17:50:43,667{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26]
+2026-05-27 17:50:43,680{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-27 17:50:43,682{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26]
+2026-05-27 17:50:43,712{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:broadcast	27
+2026-05-27 17:50:43,713{GMT}	INFO	[n0 stderr] maelstrom.process: [APP] rbBcast(27)
+2026-05-27 17:50:43,713{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbBroadcast(27) -> bebBroadcast(rbData(n0, 27))
+2026-05-27 17:50:43,713{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=27))
+2026-05-27 17:50:43,713{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=27
+2026-05-27 17:50:43,713{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=27)
+2026-05-27 17:50:43,713{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 27})
+2026-05-27 17:50:43,714{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:broadcast	27
+2026-05-27 17:50:43,714{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	nil
+2026-05-27 17:50:43,723{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=27))
+2026-05-27 17:50:43,723{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=27))
+2026-05-27 17:50:43,723{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=27
+2026-05-27 17:50:43,723{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=27))
+2026-05-27 17:50:43,723{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=27))
+2026-05-27 17:50:43,724{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=27)
+2026-05-27 17:50:43,724{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=27
+2026-05-27 17:50:43,724{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=27)
+2026-05-27 17:50:43,724{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27]
+2026-05-27 17:50:43,724{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=27
+2026-05-27 17:50:43,724{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=27
+2026-05-27 17:50:43,724{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=27)
+2026-05-27 17:50:43,724{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=27)
+2026-05-27 17:50:43,750{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:read	nil
+2026-05-27 17:50:43,751{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27]
+2026-05-27 17:50:43,797{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:read	nil
+2026-05-27 17:50:43,799{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27]
+2026-05-27 17:50:43,807{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:read	nil
+2026-05-27 17:50:43,809{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27]
+2026-05-27 17:50:43,889{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-27 17:50:43,891{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27]
+2026-05-27 17:50:43,935{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:broadcast	28
+2026-05-27 17:50:43,936{GMT}	INFO	[n0 stderr] maelstrom.process: [APP] rbBcast(28)
+2026-05-27 17:50:43,936{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbBroadcast(28) -> bebBroadcast(rbData(n0, 28))
+2026-05-27 17:50:43,936{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=28))
+2026-05-27 17:50:43,936{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=28
+2026-05-27 17:50:43,936{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=28)
+2026-05-27 17:50:43,937{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 28})
+2026-05-27 17:50:43,937{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:broadcast	28
+2026-05-27 17:50:43,946{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=28))
+2026-05-27 17:50:43,946{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=28))
+2026-05-27 17:50:43,946{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=28))
+2026-05-27 17:50:43,946{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=28))
+2026-05-27 17:50:43,946{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=28
+2026-05-27 17:50:43,947{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=28
+2026-05-27 17:50:43,947{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=28
+2026-05-27 17:50:43,947{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=28)
+2026-05-27 17:50:43,947{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=28)
+2026-05-27 17:50:43,947{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=28
+2026-05-27 17:50:43,947{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=28)
+2026-05-27 17:50:43,947{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=28)
+2026-05-27 17:50:43,996{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	nil
+2026-05-27 17:50:43,997{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28]
+2026-05-27 17:50:44,013{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:read	nil
+2026-05-27 17:50:44,014{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28]
+2026-05-27 17:50:44,037{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:read	nil
+2026-05-27 17:50:44,039{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28]
+2026-05-27 17:50:44,123{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:read	nil
+2026-05-27 17:50:44,126{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28]
+2026-05-27 17:50:44,155{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:broadcast	29
+2026-05-27 17:50:44,157{GMT}	INFO	[n0 stderr] maelstrom.process: [APP] rbBcast(29)
+2026-05-27 17:50:44,157{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbBroadcast(29) -> bebBroadcast(rbData(n0, 29))
+2026-05-27 17:50:44,157{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=29))
+2026-05-27 17:50:44,157{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=29
+2026-05-27 17:50:44,157{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=29)
+2026-05-27 17:50:44,157{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 29})
+2026-05-27 17:50:44,158{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:broadcast	29
+2026-05-27 17:50:44,167{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=29))
+2026-05-27 17:50:44,167{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=29
+2026-05-27 17:50:44,167{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=29))
+2026-05-27 17:50:44,167{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=29))
+2026-05-27 17:50:44,168{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=29
+2026-05-27 17:50:44,168{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=29
+2026-05-27 17:50:44,167{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=29))
+2026-05-27 17:50:44,167{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=29)
+2026-05-27 17:50:44,168{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=29
+2026-05-27 17:50:44,168{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=29)
+2026-05-27 17:50:44,168{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=29)
+2026-05-27 17:50:44,168{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=29)
+2026-05-27 17:50:44,247{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-27 17:50:44,249{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29]
+2026-05-27 17:50:44,291{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:broadcast	30
+2026-05-27 17:50:44,292{GMT}	INFO	[n1 stderr] maelstrom.process: [APP] rbBcast(30)
+2026-05-27 17:50:44,292{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbBroadcast(30) -> bebBroadcast(rbData(n1, 30))
+2026-05-27 17:50:44,293{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=30))
+2026-05-27 17:50:44,293{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=30
+2026-05-27 17:50:44,293{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=30)
+2026-05-27 17:50:44,293{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n1', 'message': 30})
+2026-05-27 17:50:44,293{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:broadcast	30
+2026-05-27 17:50:44,302{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=30))
+2026-05-27 17:50:44,302{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=30))
+2026-05-27 17:50:44,302{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=30))
+2026-05-27 17:50:44,302{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n1, rbData(origin=n1, message=30))
+2026-05-27 17:50:44,302{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=30
+2026-05-27 17:50:44,302{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=30
+2026-05-27 17:50:44,302{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=30
+2026-05-27 17:50:44,303{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=30)
+2026-05-27 17:50:44,303{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n1, origin=n1, message=30
+2026-05-27 17:50:44,303{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=30)
+2026-05-27 17:50:44,303{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=30)
+2026-05-27 17:50:44,303{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n1, message=30)
+2026-05-27 17:50:44,307{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:read	nil
+2026-05-27 17:50:44,309{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30]
+2026-05-27 17:50:44,364{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:read	nil
+2026-05-27 17:50:44,366{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30]
+2026-05-27 17:50:44,377{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:read	nil
+2026-05-27 17:50:44,383{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30]
+2026-05-27 17:50:44,402{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:broadcast	31
+2026-05-27 17:50:44,404{GMT}	INFO	[n0 stderr] maelstrom.process: [APP] rbBcast(31)
+2026-05-27 17:50:44,404{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbBroadcast(31) -> bebBroadcast(rbData(n0, 31))
+2026-05-27 17:50:44,404{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=31))
+2026-05-27 17:50:44,404{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=31
+2026-05-27 17:50:44,404{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=31)
+2026-05-27 17:50:44,404{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 31})
+2026-05-27 17:50:44,405{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:broadcast	31
+2026-05-27 17:50:44,414{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=31))
+2026-05-27 17:50:44,414{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=31))
+2026-05-27 17:50:44,414{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=31
+2026-05-27 17:50:44,414{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=31
+2026-05-27 17:50:44,414{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=31)
+2026-05-27 17:50:44,414{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=31)
+2026-05-27 17:50:44,414{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=31))
+2026-05-27 17:50:44,414{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=31))
+2026-05-27 17:50:44,414{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=31
+2026-05-27 17:50:44,414{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=31
+2026-05-27 17:50:44,414{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=31)
+2026-05-27 17:50:44,414{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=31)
+2026-05-27 17:50:44,464{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-27 17:50:44,465{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31]
+2026-05-27 17:50:44,472{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	nil
+2026-05-27 17:50:44,474{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31]
+2026-05-27 17:50:44,536{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:broadcast	32
+2026-05-27 17:50:44,537{GMT}	INFO	[n2 stderr] maelstrom.process: [APP] rbBcast(32)
+2026-05-27 17:50:44,537{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbBroadcast(32) -> bebBroadcast(rbData(n2, 32))
+2026-05-27 17:50:44,537{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=32))
+2026-05-27 17:50:44,537{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=32
+2026-05-27 17:50:44,537{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=32)
+2026-05-27 17:50:44,538{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n2', 'message': 32})
+2026-05-27 17:50:44,538{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:broadcast	32
+2026-05-27 17:50:44,547{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=32))
+2026-05-27 17:50:44,547{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=32))
+2026-05-27 17:50:44,547{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=32))
+2026-05-27 17:50:44,547{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n2, rbData(origin=n2, message=32))
+2026-05-27 17:50:44,548{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=32
+2026-05-27 17:50:44,548{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=32
+2026-05-27 17:50:44,548{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=32
+2026-05-27 17:50:44,548{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=32)
+2026-05-27 17:50:44,548{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n2, origin=n2, message=32
+2026-05-27 17:50:44,548{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=32)
+2026-05-27 17:50:44,548{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=32)
+2026-05-27 17:50:44,548{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n2, message=32)
+2026-05-27 17:50:44,602{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:broadcast	33
+2026-05-27 17:50:44,603{GMT}	INFO	[n3 stderr] maelstrom.process: [APP] rbBcast(33)
+2026-05-27 17:50:44,604{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbBroadcast(33) -> bebBroadcast(rbData(n3, 33))
+2026-05-27 17:50:44,604{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n3, rbData(origin=n3, message=33))
+2026-05-27 17:50:44,604{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n3, origin=n3, message=33
+2026-05-27 17:50:44,604{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n3, message=33)
+2026-05-27 17:50:44,604{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n3', 'message': 33})
+2026-05-27 17:50:44,604{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:broadcast	33
+2026-05-27 17:50:44,613{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n3, rbData(origin=n3, message=33))
+2026-05-27 17:50:44,613{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n3, rbData(origin=n3, message=33))
+2026-05-27 17:50:44,614{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n3, rbData(origin=n3, message=33))
+2026-05-27 17:50:44,614{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n3, origin=n3, message=33
+2026-05-27 17:50:44,614{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n3, rbData(origin=n3, message=33))
+2026-05-27 17:50:44,614{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n3, origin=n3, message=33
+2026-05-27 17:50:44,614{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n3, origin=n3, message=33
+2026-05-27 17:50:44,614{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n3, message=33)
+2026-05-27 17:50:44,614{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n3, message=33)
+2026-05-27 17:50:44,614{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n3, origin=n3, message=33
+2026-05-27 17:50:44,614{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n3, message=33)
+2026-05-27 17:50:44,614{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n3, message=33)
+2026-05-27 17:50:44,665{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:read	nil
+2026-05-27 17:50:44,667{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33]
+2026-05-27 17:50:44,671{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:broadcast	34
+2026-05-27 17:50:44,672{GMT}	INFO	[n0 stderr] maelstrom.process: [APP] rbBcast(34)
+2026-05-27 17:50:44,672{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbBroadcast(34) -> bebBroadcast(rbData(n0, 34))
+2026-05-27 17:50:44,672{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=34))
+2026-05-27 17:50:44,672{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=34
+2026-05-27 17:50:44,672{GMT}	INFO	[n0 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=34)
+2026-05-27 17:50:44,672{GMT}	INFO	[n0 stderr] maelstrom.process: [BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 34})
+2026-05-27 17:50:44,673{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:broadcast	34
+2026-05-27 17:50:44,682{GMT}	INFO	[n3 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=34))
+2026-05-27 17:50:44,682{GMT}	INFO	[n2 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=34))
+2026-05-27 17:50:44,682{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=34
+2026-05-27 17:50:44,682{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=34
+2026-05-27 17:50:44,682{GMT}	INFO	[n2 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=34)
+2026-05-27 17:50:44,682{GMT}	INFO	[n3 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=34)
+2026-05-27 17:50:44,682{GMT}	INFO	[n1 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=34))
+2026-05-27 17:50:44,683{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=34
+2026-05-27 17:50:44,683{GMT}	INFO	[n1 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=34)
+2026-05-27 17:50:44,683{GMT}	INFO	[n4 stderr] maelstrom.process: [BEB] bebDeliver(sender=n0, rbData(origin=n0, message=34))
+2026-05-27 17:50:44,683{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] new DATA received from sender=n0, origin=n0, message=34
+2026-05-27 17:50:44,683{GMT}	INFO	[n4 stderr] maelstrom.process: [RB] rbDeliver(origin=n0, message=34)
+2026-05-27 17:50:44,751{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	nil
+2026-05-27 17:50:44,753{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34]
+2026-05-27 17:50:44,817{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	nil
+2026-05-27 17:50:44,819{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34]
+2026-05-27 17:50:44,855{GMT}	INFO	[Jepsen shutdown hook] jepsen.core: Downloading DB logs before JVM shutdown...

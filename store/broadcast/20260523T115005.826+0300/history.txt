@@ -1,0 +1,120 @@
+0	:invoke	:broadcast	0
+0	:ok	:broadcast	0
+1	:invoke	:read	nil
+1	:ok	:read	[0]
+2	:invoke	:broadcast	1
+2	:ok	:broadcast	1
+3	:invoke	:broadcast	2
+3	:ok	:broadcast	2
+4	:invoke	:read	nil
+4	:ok	:read	[0 1 2]
+0	:invoke	:broadcast	3
+0	:ok	:broadcast	3
+0	:invoke	:broadcast	4
+0	:ok	:broadcast	4
+1	:invoke	:broadcast	5
+1	:ok	:broadcast	5
+2	:invoke	:read	nil
+2	:ok	:read	[0 1 2 3 4 5]
+3	:invoke	:read	nil
+3	:ok	:read	[0 1 2 3 4 5]
+4	:invoke	:read	nil
+4	:ok	:read	[0 1 2 3 4 5]
+0	:invoke	:broadcast	6
+0	:ok	:broadcast	6
+0	:invoke	:read	nil
+0	:ok	:read	[0 1 2 3 4 5 6]
+1	:invoke	:read	nil
+1	:ok	:read	[0 1 2 3 4 5 6]
+2	:invoke	:broadcast	7
+2	:ok	:broadcast	7
+3	:invoke	:broadcast	8
+3	:ok	:broadcast	8
+4	:invoke	:broadcast	9
+4	:ok	:broadcast	9
+0	:invoke	:broadcast	10
+0	:ok	:broadcast	10
+0	:invoke	:read	nil
+0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10]
+1	:invoke	:read	nil
+1	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10]
+2	:invoke	:read	nil
+2	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10]
+3	:invoke	:broadcast	11
+3	:ok	:broadcast	11
+4	:invoke	:broadcast	12
+4	:ok	:broadcast	12
+0	:invoke	:read	nil
+0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12]
+0	:invoke	:read	nil
+0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12]
+1	:invoke	:broadcast	13
+1	:ok	:broadcast	13
+2	:invoke	:broadcast	14
+2	:ok	:broadcast	14
+3	:invoke	:read	nil
+3	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14]
+4	:invoke	:read	nil
+4	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14]
+0	:invoke	:read	nil
+0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14]
+0	:invoke	:read	nil
+0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14]
+1	:invoke	:broadcast	15
+1	:ok	:broadcast	15
+2	:invoke	:broadcast	16
+2	:ok	:broadcast	16
+3	:invoke	:read	nil
+3	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]
+4	:invoke	:read	nil
+4	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]
+0	:invoke	:read	nil
+0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]
+0	:invoke	:read	nil
+0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]
+1	:invoke	:read	nil
+1	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]
+2	:invoke	:read	nil
+2	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]
+3	:invoke	:broadcast	17
+3	:ok	:broadcast	17
+4	:invoke	:read	nil
+4	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17]
+0	:invoke	:read	nil
+0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17]
+0	:invoke	:read	nil
+0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17]
+1	:invoke	:broadcast	18
+1	:ok	:broadcast	18
+2	:invoke	:read	nil
+2	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18]
+3	:invoke	:read	nil
+3	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18]
+4	:invoke	:read	nil
+4	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18]
+0	:invoke	:read	nil
+0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18]
+0	:invoke	:read	nil
+0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18]
+1	:invoke	:broadcast	19
+1	:ok	:broadcast	19
+2	:invoke	:read	nil
+2	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19]
+3	:invoke	:read	nil
+3	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19]
+4	:invoke	:broadcast	20
+4	:ok	:broadcast	20
+0	:invoke	:read	nil
+0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20]
+0	:invoke	:broadcast	21
+0	:ok	:broadcast	21
+3	:invoke	:read	nil
+4	:invoke	:read	nil
+2	:invoke	:read	nil
+1	:invoke	:read	nil
+0	:invoke	:read	nil
+3	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21]
+2	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21]
+1	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21]
+0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21]
+4	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21]

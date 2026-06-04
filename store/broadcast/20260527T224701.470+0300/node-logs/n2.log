@@ -1,0 +1,23 @@
+[APP] init node_id=n2, node_ids=['n0', 'n1', 'n2']
+[APP] topology received: {'n0': ['n2', 'n1'], 'n1': ['n0'], 'n2': ['n0']}
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=0))
+[RB] new DATA received from sender=n0, origin=n0, message=0
+[RB] rbDeliver(origin=n0, message=0)
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=1))
+[RB] new DATA received from sender=n1, origin=n1, message=1
+[RB] rbDeliver(origin=n1, message=1)
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=2))
+[RB] new DATA received from sender=n1, origin=n1, message=2
+[RB] rbDeliver(origin=n1, message=2)
+[APP] rbBcast(3)
+[RB] rbBroadcast(3) -> bebBroadcast(rbData(n2, 3))
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=3))
+[RB] new DATA received from sender=n2, origin=n2, message=3
+[RB] rbDeliver(origin=n2, message=3)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n2', 'message': 3})
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=4))
+[RB] new DATA received from sender=n0, origin=n0, message=4
+[RB] rbDeliver(origin=n0, message=4)
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=5))
+[RB] new DATA received from sender=n1, origin=n1, message=5
+[RB] rbDeliver(origin=n1, message=5)

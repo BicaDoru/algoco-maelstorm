@@ -1,0 +1,758 @@
+[APP] init node_id=n0, node_ids=['n0', 'n1', 'n2', 'n3', 'n4']
+[APP] topology received: {'n0': ['n3', 'n1'], 'n1': ['n4', 'n2', 'n0'], 'n2': ['n1'], 'n3': ['n0', 'n4'], 'n4': ['n1', 'n3']}
+[APP] rbBcast(0)
+[RB] rbBroadcast(0) -> bebBroadcast(rbData(n0, 0))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=0))
+[RB] new DATA received from sender=n0, origin=n0, message=0
+[RB] rbDeliver(origin=n0, message=0)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 0})
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=1))
+[RB] new DATA received from sender=n2, origin=n2, message=1
+[RB] rbDeliver(origin=n2, message=1)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=2))
+[RB] new DATA received from sender=n3, origin=n3, message=2
+[RB] rbDeliver(origin=n3, message=2)
+[APP] rbBcast(3)
+[RB] rbBroadcast(3) -> bebBroadcast(rbData(n0, 3))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=3))
+[RB] new DATA received from sender=n0, origin=n0, message=3
+[RB] rbDeliver(origin=n0, message=3)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 3})
+[APP] rbBcast(4)
+[RB] rbBroadcast(4) -> bebBroadcast(rbData(n0, 4))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=4))
+[RB] new DATA received from sender=n0, origin=n0, message=4
+[RB] rbDeliver(origin=n0, message=4)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 4})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=5))
+[RB] new DATA received from sender=n1, origin=n1, message=5
+[RB] rbDeliver(origin=n1, message=5)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=6))
+[RB] new DATA received from sender=n2, origin=n2, message=6
+[RB] rbDeliver(origin=n2, message=6)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=7))
+[RB] new DATA received from sender=n4, origin=n4, message=7
+[RB] rbDeliver(origin=n4, message=7)
+[APP] rbBcast(8)
+[RB] rbBroadcast(8) -> bebBroadcast(rbData(n0, 8))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=8))
+[RB] new DATA received from sender=n0, origin=n0, message=8
+[RB] rbDeliver(origin=n0, message=8)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 8})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=9))
+[RB] new DATA received from sender=n1, origin=n1, message=9
+[RB] rbDeliver(origin=n1, message=9)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=10))
+[RB] new DATA received from sender=n3, origin=n3, message=10
+[RB] rbDeliver(origin=n3, message=10)
+[APP] rbBcast(11)
+[RB] rbBroadcast(11) -> bebBroadcast(rbData(n0, 11))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=11))
+[RB] new DATA received from sender=n0, origin=n0, message=11
+[RB] rbDeliver(origin=n0, message=11)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 11})
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=12))
+[RB] new DATA received from sender=n2, origin=n2, message=12
+[RB] rbDeliver(origin=n2, message=12)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=13))
+[RB] new DATA received from sender=n3, origin=n3, message=13
+[RB] rbDeliver(origin=n3, message=13)
+[APP] rbBcast(14)
+[RB] rbBroadcast(14) -> bebBroadcast(rbData(n0, 14))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=14))
+[RB] new DATA received from sender=n0, origin=n0, message=14
+[RB] rbDeliver(origin=n0, message=14)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 14})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=15))
+[RB] new DATA received from sender=n1, origin=n1, message=15
+[RB] rbDeliver(origin=n1, message=15)
+[APP] rbBcast(16)
+[RB] rbBroadcast(16) -> bebBroadcast(rbData(n0, 16))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=16))
+[RB] new DATA received from sender=n0, origin=n0, message=16
+[RB] rbDeliver(origin=n0, message=16)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 16})
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=17))
+[RB] new DATA received from sender=n2, origin=n2, message=17
+[RB] rbDeliver(origin=n2, message=17)
+[APP] rbBcast(18)
+[RB] rbBroadcast(18) -> bebBroadcast(rbData(n0, 18))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=18))
+[RB] new DATA received from sender=n0, origin=n0, message=18
+[RB] rbDeliver(origin=n0, message=18)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 18})
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=19))
+[RB] new DATA received from sender=n4, origin=n4, message=19
+[RB] rbDeliver(origin=n4, message=19)
+[APP] rbBcast(20)
+[RB] rbBroadcast(20) -> bebBroadcast(rbData(n0, 20))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=20))
+[RB] new DATA received from sender=n0, origin=n0, message=20
+[RB] rbDeliver(origin=n0, message=20)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 20})
+[APP] rbBcast(21)
+[RB] rbBroadcast(21) -> bebBroadcast(rbData(n0, 21))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=21))
+[RB] new DATA received from sender=n0, origin=n0, message=21
+[RB] rbDeliver(origin=n0, message=21)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 21})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=22))
+[RB] new DATA received from sender=n1, origin=n1, message=22
+[RB] rbDeliver(origin=n1, message=22)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=23))
+[RB] new DATA received from sender=n2, origin=n2, message=23
+[RB] rbDeliver(origin=n2, message=23)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=24))
+[RB] new DATA received from sender=n3, origin=n3, message=24
+[RB] rbDeliver(origin=n3, message=24)
+[APP] rbBcast(25)
+[RB] rbBroadcast(25) -> bebBroadcast(rbData(n0, 25))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=25))
+[RB] new DATA received from sender=n0, origin=n0, message=25
+[RB] rbDeliver(origin=n0, message=25)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 25})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=26))
+[RB] new DATA received from sender=n1, origin=n1, message=26
+[RB] rbDeliver(origin=n1, message=26)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=27))
+[RB] new DATA received from sender=n2, origin=n2, message=27
+[RB] rbDeliver(origin=n2, message=27)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=28))
+[RB] new DATA received from sender=n4, origin=n4, message=28
+[RB] rbDeliver(origin=n4, message=28)
+[APP] rbBcast(29)
+[RB] rbBroadcast(29) -> bebBroadcast(rbData(n0, 29))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=29))
+[RB] new DATA received from sender=n0, origin=n0, message=29
+[RB] rbDeliver(origin=n0, message=29)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 29})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=30))
+[RB] new DATA received from sender=n1, origin=n1, message=30
+[RB] rbDeliver(origin=n1, message=30)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=31))
+[RB] new DATA received from sender=n4, origin=n4, message=31
+[RB] rbDeliver(origin=n4, message=31)
+[APP] rbBcast(32)
+[RB] rbBroadcast(32) -> bebBroadcast(rbData(n0, 32))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=32))
+[RB] new DATA received from sender=n0, origin=n0, message=32
+[RB] rbDeliver(origin=n0, message=32)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 32})
+[APP] rbBcast(33)
+[RB] rbBroadcast(33) -> bebBroadcast(rbData(n0, 33))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=33))
+[RB] new DATA received from sender=n0, origin=n0, message=33
+[RB] rbDeliver(origin=n0, message=33)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 33})
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=34))
+[RB] new DATA received from sender=n3, origin=n3, message=34
+[RB] rbDeliver(origin=n3, message=34)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=35))
+[RB] new DATA received from sender=n4, origin=n4, message=35
+[RB] rbDeliver(origin=n4, message=35)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=36))
+[RB] new DATA received from sender=n3, origin=n3, message=36
+[RB] rbDeliver(origin=n3, message=36)
+[APP] rbBcast(37)
+[RB] rbBroadcast(37) -> bebBroadcast(rbData(n0, 37))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=37))
+[RB] new DATA received from sender=n0, origin=n0, message=37
+[RB] rbDeliver(origin=n0, message=37)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 37})
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=38))
+[RB] new DATA received from sender=n4, origin=n4, message=38
+[RB] rbDeliver(origin=n4, message=38)
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=39))
+[RB] new DATA received from sender=n1, origin=n1, message=39
+[RB] rbDeliver(origin=n1, message=39)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=40))
+[RB] new DATA received from sender=n2, origin=n2, message=40
+[RB] rbDeliver(origin=n2, message=40)
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=41))
+[RB] new DATA received from sender=n1, origin=n1, message=41
+[RB] rbDeliver(origin=n1, message=41)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=42))
+[RB] new DATA received from sender=n2, origin=n2, message=42
+[RB] rbDeliver(origin=n2, message=42)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=43))
+[RB] new DATA received from sender=n2, origin=n2, message=43
+[RB] rbDeliver(origin=n2, message=43)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=44))
+[RB] new DATA received from sender=n3, origin=n3, message=44
+[RB] rbDeliver(origin=n3, message=44)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=45))
+[RB] new DATA received from sender=n2, origin=n2, message=45
+[RB] rbDeliver(origin=n2, message=45)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=46))
+[RB] new DATA received from sender=n3, origin=n3, message=46
+[RB] rbDeliver(origin=n3, message=46)
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=47))
+[RB] new DATA received from sender=n1, origin=n1, message=47
+[RB] rbDeliver(origin=n1, message=47)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=48))
+[RB] new DATA received from sender=n2, origin=n2, message=48
+[RB] rbDeliver(origin=n2, message=48)
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=49))
+[RB] new DATA received from sender=n1, origin=n1, message=49
+[RB] rbDeliver(origin=n1, message=49)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=50))
+[RB] new DATA received from sender=n2, origin=n2, message=50
+[RB] rbDeliver(origin=n2, message=50)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=51))
+[RB] new DATA received from sender=n4, origin=n4, message=51
+[RB] rbDeliver(origin=n4, message=51)
+[APP] rbBcast(52)
+[RB] rbBroadcast(52) -> bebBroadcast(rbData(n0, 52))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=52))
+[RB] new DATA received from sender=n0, origin=n0, message=52
+[RB] rbDeliver(origin=n0, message=52)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 52})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=53))
+[RB] new DATA received from sender=n1, origin=n1, message=53
+[RB] rbDeliver(origin=n1, message=53)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=54))
+[RB] new DATA received from sender=n2, origin=n2, message=54
+[RB] rbDeliver(origin=n2, message=54)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=55))
+[RB] new DATA received from sender=n3, origin=n3, message=55
+[RB] rbDeliver(origin=n3, message=55)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=56))
+[RB] new DATA received from sender=n4, origin=n4, message=56
+[RB] rbDeliver(origin=n4, message=56)
+[APP] rbBcast(57)
+[RB] rbBroadcast(57) -> bebBroadcast(rbData(n0, 57))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=57))
+[RB] new DATA received from sender=n0, origin=n0, message=57
+[RB] rbDeliver(origin=n0, message=57)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 57})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=58))
+[RB] new DATA received from sender=n1, origin=n1, message=58
+[RB] rbDeliver(origin=n1, message=58)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=59))
+[RB] new DATA received from sender=n3, origin=n3, message=59
+[RB] rbDeliver(origin=n3, message=59)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=60))
+[RB] new DATA received from sender=n2, origin=n2, message=60
+[RB] rbDeliver(origin=n2, message=60)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=61))
+[RB] new DATA received from sender=n3, origin=n3, message=61
+[RB] rbDeliver(origin=n3, message=61)
+[APP] rbBcast(62)
+[RB] rbBroadcast(62) -> bebBroadcast(rbData(n0, 62))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=62))
+[RB] new DATA received from sender=n0, origin=n0, message=62
+[RB] rbDeliver(origin=n0, message=62)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 62})
+[APP] rbBcast(63)
+[RB] rbBroadcast(63) -> bebBroadcast(rbData(n0, 63))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=63))
+[RB] new DATA received from sender=n0, origin=n0, message=63
+[RB] rbDeliver(origin=n0, message=63)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 63})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=64))
+[RB] new DATA received from sender=n1, origin=n1, message=64
+[RB] rbDeliver(origin=n1, message=64)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=65))
+[RB] new DATA received from sender=n2, origin=n2, message=65
+[RB] rbDeliver(origin=n2, message=65)
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=66))
+[RB] new DATA received from sender=n1, origin=n1, message=66
+[RB] rbDeliver(origin=n1, message=66)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=67))
+[RB] new DATA received from sender=n3, origin=n3, message=67
+[RB] rbDeliver(origin=n3, message=67)
+[APP] rbBcast(68)
+[RB] rbBroadcast(68) -> bebBroadcast(rbData(n0, 68))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=68))
+[RB] new DATA received from sender=n0, origin=n0, message=68
+[RB] rbDeliver(origin=n0, message=68)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 68})
+[APP] rbBcast(69)
+[RB] rbBroadcast(69) -> bebBroadcast(rbData(n0, 69))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=69))
+[RB] new DATA received from sender=n0, origin=n0, message=69
+[RB] rbDeliver(origin=n0, message=69)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 69})
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=70))
+[RB] new DATA received from sender=n2, origin=n2, message=70
+[RB] rbDeliver(origin=n2, message=70)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=71))
+[RB] new DATA received from sender=n3, origin=n3, message=71
+[RB] rbDeliver(origin=n3, message=71)
+[APP] rbBcast(72)
+[RB] rbBroadcast(72) -> bebBroadcast(rbData(n0, 72))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=72))
+[RB] new DATA received from sender=n0, origin=n0, message=72
+[RB] rbDeliver(origin=n0, message=72)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 72})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=73))
+[RB] new DATA received from sender=n1, origin=n1, message=73
+[RB] rbDeliver(origin=n1, message=73)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=74))
+[RB] new DATA received from sender=n2, origin=n2, message=74
+[RB] rbDeliver(origin=n2, message=74)
+[APP] rbBcast(75)
+[RB] rbBroadcast(75) -> bebBroadcast(rbData(n0, 75))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=75))
+[RB] new DATA received from sender=n0, origin=n0, message=75
+[RB] rbDeliver(origin=n0, message=75)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 75})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=76))
+[RB] new DATA received from sender=n1, origin=n1, message=76
+[RB] rbDeliver(origin=n1, message=76)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=77))
+[RB] new DATA received from sender=n4, origin=n4, message=77
+[RB] rbDeliver(origin=n4, message=77)
+[APP] rbBcast(78)
+[RB] rbBroadcast(78) -> bebBroadcast(rbData(n0, 78))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=78))
+[RB] new DATA received from sender=n0, origin=n0, message=78
+[RB] rbDeliver(origin=n0, message=78)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 78})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=79))
+[RB] new DATA received from sender=n1, origin=n1, message=79
+[RB] rbDeliver(origin=n1, message=79)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=80))
+[RB] new DATA received from sender=n2, origin=n2, message=80
+[RB] rbDeliver(origin=n2, message=80)
+[APP] rbBcast(81)
+[RB] rbBroadcast(81) -> bebBroadcast(rbData(n0, 81))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=81))
+[RB] new DATA received from sender=n0, origin=n0, message=81
+[RB] rbDeliver(origin=n0, message=81)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 81})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=82))
+[RB] new DATA received from sender=n1, origin=n1, message=82
+[RB] rbDeliver(origin=n1, message=82)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=83))
+[RB] new DATA received from sender=n4, origin=n4, message=83
+[RB] rbDeliver(origin=n4, message=83)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=84))
+[RB] new DATA received from sender=n3, origin=n3, message=84
+[RB] rbDeliver(origin=n3, message=84)
+[APP] rbBcast(85)
+[RB] rbBroadcast(85) -> bebBroadcast(rbData(n0, 85))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=85))
+[RB] new DATA received from sender=n0, origin=n0, message=85
+[RB] rbDeliver(origin=n0, message=85)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 85})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=86))
+[RB] new DATA received from sender=n1, origin=n1, message=86
+[RB] rbDeliver(origin=n1, message=86)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=87))
+[RB] new DATA received from sender=n2, origin=n2, message=87
+[RB] rbDeliver(origin=n2, message=87)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=88))
+[RB] new DATA received from sender=n3, origin=n3, message=88
+[RB] rbDeliver(origin=n3, message=88)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=89))
+[RB] new DATA received from sender=n4, origin=n4, message=89
+[RB] rbDeliver(origin=n4, message=89)
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=90))
+[RB] new DATA received from sender=n1, origin=n1, message=90
+[RB] rbDeliver(origin=n1, message=90)
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=91))
+[RB] new DATA received from sender=n1, origin=n1, message=91
+[RB] rbDeliver(origin=n1, message=91)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=92))
+[RB] new DATA received from sender=n2, origin=n2, message=92
+[RB] rbDeliver(origin=n2, message=92)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=93))
+[RB] new DATA received from sender=n3, origin=n3, message=93
+[RB] rbDeliver(origin=n3, message=93)
+[APP] rbBcast(94)
+[RB] rbBroadcast(94) -> bebBroadcast(rbData(n0, 94))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=94))
+[RB] new DATA received from sender=n0, origin=n0, message=94
+[RB] rbDeliver(origin=n0, message=94)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 94})
+[APP] rbBcast(95)
+[RB] rbBroadcast(95) -> bebBroadcast(rbData(n0, 95))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=95))
+[RB] new DATA received from sender=n0, origin=n0, message=95
+[RB] rbDeliver(origin=n0, message=95)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 95})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=96))
+[RB] new DATA received from sender=n1, origin=n1, message=96
+[RB] rbDeliver(origin=n1, message=96)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=97))
+[RB] new DATA received from sender=n2, origin=n2, message=97
+[RB] rbDeliver(origin=n2, message=97)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=98))
+[RB] new DATA received from sender=n3, origin=n3, message=98
+[RB] rbDeliver(origin=n3, message=98)
+[APP] rbBcast(99)
+[RB] rbBroadcast(99) -> bebBroadcast(rbData(n0, 99))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=99))
+[RB] new DATA received from sender=n0, origin=n0, message=99
+[RB] rbDeliver(origin=n0, message=99)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 99})
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=100))
+[RB] new DATA received from sender=n3, origin=n3, message=100
+[RB] rbDeliver(origin=n3, message=100)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=101))
+[RB] new DATA received from sender=n4, origin=n4, message=101
+[RB] rbDeliver(origin=n4, message=101)
+[APP] rbBcast(102)
+[RB] rbBroadcast(102) -> bebBroadcast(rbData(n0, 102))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=102))
+[RB] new DATA received from sender=n0, origin=n0, message=102
+[RB] rbDeliver(origin=n0, message=102)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 102})
+[APP] rbBcast(103)
+[RB] rbBroadcast(103) -> bebBroadcast(rbData(n0, 103))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=103))
+[RB] new DATA received from sender=n0, origin=n0, message=103
+[RB] rbDeliver(origin=n0, message=103)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 103})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=104))
+[RB] new DATA received from sender=n1, origin=n1, message=104
+[RB] rbDeliver(origin=n1, message=104)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=105))
+[RB] new DATA received from sender=n2, origin=n2, message=105
+[RB] rbDeliver(origin=n2, message=105)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=106))
+[RB] new DATA received from sender=n3, origin=n3, message=106
+[RB] rbDeliver(origin=n3, message=106)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=107))
+[RB] new DATA received from sender=n4, origin=n4, message=107
+[RB] rbDeliver(origin=n4, message=107)
+[APP] rbBcast(108)
+[RB] rbBroadcast(108) -> bebBroadcast(rbData(n0, 108))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=108))
+[RB] new DATA received from sender=n0, origin=n0, message=108
+[RB] rbDeliver(origin=n0, message=108)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 108})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=109))
+[RB] new DATA received from sender=n1, origin=n1, message=109
+[RB] rbDeliver(origin=n1, message=109)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=110))
+[RB] new DATA received from sender=n2, origin=n2, message=110
+[RB] rbDeliver(origin=n2, message=110)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=111))
+[RB] new DATA received from sender=n4, origin=n4, message=111
+[RB] rbDeliver(origin=n4, message=111)
+[APP] rbBcast(112)
+[RB] rbBroadcast(112) -> bebBroadcast(rbData(n0, 112))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=112))
+[RB] new DATA received from sender=n0, origin=n0, message=112
+[RB] rbDeliver(origin=n0, message=112)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 112})
+[APP] rbBcast(113)
+[RB] rbBroadcast(113) -> bebBroadcast(rbData(n0, 113))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=113))
+[RB] new DATA received from sender=n0, origin=n0, message=113
+[RB] rbDeliver(origin=n0, message=113)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 113})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=114))
+[RB] new DATA received from sender=n1, origin=n1, message=114
+[RB] rbDeliver(origin=n1, message=114)
+[APP] rbBcast(115)
+[RB] rbBroadcast(115) -> bebBroadcast(rbData(n0, 115))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=115))
+[RB] new DATA received from sender=n0, origin=n0, message=115
+[RB] rbDeliver(origin=n0, message=115)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 115})
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=116))
+[RB] new DATA received from sender=n3, origin=n3, message=116
+[RB] rbDeliver(origin=n3, message=116)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=117))
+[RB] new DATA received from sender=n4, origin=n4, message=117
+[RB] rbDeliver(origin=n4, message=117)
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=118))
+[RB] new DATA received from sender=n1, origin=n1, message=118
+[RB] rbDeliver(origin=n1, message=118)
+[APP] rbBcast(119)
+[RB] rbBroadcast(119) -> bebBroadcast(rbData(n0, 119))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=119))
+[RB] new DATA received from sender=n0, origin=n0, message=119
+[RB] rbDeliver(origin=n0, message=119)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 119})
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=120))
+[RB] new DATA received from sender=n3, origin=n3, message=120
+[RB] rbDeliver(origin=n3, message=120)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=121))
+[RB] new DATA received from sender=n4, origin=n4, message=121
+[RB] rbDeliver(origin=n4, message=121)
+[APP] rbBcast(122)
+[RB] rbBroadcast(122) -> bebBroadcast(rbData(n0, 122))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=122))
+[RB] new DATA received from sender=n0, origin=n0, message=122
+[RB] rbDeliver(origin=n0, message=122)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 122})
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=123))
+[RB] new DATA received from sender=n2, origin=n2, message=123
+[RB] rbDeliver(origin=n2, message=123)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=124))
+[RB] new DATA received from sender=n4, origin=n4, message=124
+[RB] rbDeliver(origin=n4, message=124)
+[APP] rbBcast(125)
+[RB] rbBroadcast(125) -> bebBroadcast(rbData(n0, 125))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=125))
+[RB] new DATA received from sender=n0, origin=n0, message=125
+[RB] rbDeliver(origin=n0, message=125)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 125})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=126))
+[RB] new DATA received from sender=n1, origin=n1, message=126
+[RB] rbDeliver(origin=n1, message=126)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=127))
+[RB] new DATA received from sender=n4, origin=n4, message=127
+[RB] rbDeliver(origin=n4, message=127)
+[APP] rbBcast(128)
+[RB] rbBroadcast(128) -> bebBroadcast(rbData(n0, 128))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=128))
+[RB] new DATA received from sender=n0, origin=n0, message=128
+[RB] rbDeliver(origin=n0, message=128)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 128})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=129))
+[RB] new DATA received from sender=n1, origin=n1, message=129
+[RB] rbDeliver(origin=n1, message=129)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=130))
+[RB] new DATA received from sender=n4, origin=n4, message=130
+[RB] rbDeliver(origin=n4, message=130)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=131))
+[RB] new DATA received from sender=n2, origin=n2, message=131
+[RB] rbDeliver(origin=n2, message=131)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=132))
+[RB] new DATA received from sender=n3, origin=n3, message=132
+[RB] rbDeliver(origin=n3, message=132)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=133))
+[RB] new DATA received from sender=n4, origin=n4, message=133
+[RB] rbDeliver(origin=n4, message=133)
+[APP] rbBcast(134)
+[RB] rbBroadcast(134) -> bebBroadcast(rbData(n0, 134))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=134))
+[RB] new DATA received from sender=n0, origin=n0, message=134
+[RB] rbDeliver(origin=n0, message=134)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 134})
+[APP] rbBcast(135)
+[RB] rbBroadcast(135) -> bebBroadcast(rbData(n0, 135))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=135))
+[RB] new DATA received from sender=n0, origin=n0, message=135
+[RB] rbDeliver(origin=n0, message=135)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 135})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=136))
+[RB] new DATA received from sender=n1, origin=n1, message=136
+[RB] rbDeliver(origin=n1, message=136)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=137))
+[RB] new DATA received from sender=n3, origin=n3, message=137
+[RB] rbDeliver(origin=n3, message=137)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=138))
+[RB] new DATA received from sender=n4, origin=n4, message=138
+[RB] rbDeliver(origin=n4, message=138)
+[APP] rbBcast(139)
+[RB] rbBroadcast(139) -> bebBroadcast(rbData(n0, 139))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=139))
+[RB] new DATA received from sender=n0, origin=n0, message=139
+[RB] rbDeliver(origin=n0, message=139)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 139})
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=140))
+[RB] new DATA received from sender=n3, origin=n3, message=140
+[RB] rbDeliver(origin=n3, message=140)
+[APP] rbBcast(141)
+[RB] rbBroadcast(141) -> bebBroadcast(rbData(n0, 141))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=141))
+[RB] new DATA received from sender=n0, origin=n0, message=141
+[RB] rbDeliver(origin=n0, message=141)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 141})
+[APP] rbBcast(142)
+[RB] rbBroadcast(142) -> bebBroadcast(rbData(n0, 142))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=142))
+[RB] new DATA received from sender=n0, origin=n0, message=142
+[RB] rbDeliver(origin=n0, message=142)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 142})
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=143))
+[RB] new DATA received from sender=n2, origin=n2, message=143
+[RB] rbDeliver(origin=n2, message=143)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=144))
+[RB] new DATA received from sender=n4, origin=n4, message=144
+[RB] rbDeliver(origin=n4, message=144)
+[APP] rbBcast(145)
+[RB] rbBroadcast(145) -> bebBroadcast(rbData(n0, 145))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=145))
+[RB] new DATA received from sender=n0, origin=n0, message=145
+[RB] rbDeliver(origin=n0, message=145)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 145})
+[APP] rbBcast(146)
+[RB] rbBroadcast(146) -> bebBroadcast(rbData(n0, 146))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=146))
+[RB] new DATA received from sender=n0, origin=n0, message=146
+[RB] rbDeliver(origin=n0, message=146)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 146})
+[APP] rbBcast(147)
+[RB] rbBroadcast(147) -> bebBroadcast(rbData(n0, 147))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=147))
+[RB] new DATA received from sender=n0, origin=n0, message=147
+[RB] rbDeliver(origin=n0, message=147)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 147})
+[APP] rbBcast(148)
+[RB] rbBroadcast(148) -> bebBroadcast(rbData(n0, 148))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=148))
+[RB] new DATA received from sender=n0, origin=n0, message=148
+[RB] rbDeliver(origin=n0, message=148)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 148})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=149))
+[RB] new DATA received from sender=n1, origin=n1, message=149
+[RB] rbDeliver(origin=n1, message=149)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=150))
+[RB] new DATA received from sender=n2, origin=n2, message=150
+[RB] rbDeliver(origin=n2, message=150)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=151))
+[RB] new DATA received from sender=n3, origin=n3, message=151
+[RB] rbDeliver(origin=n3, message=151)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=152))
+[RB] new DATA received from sender=n4, origin=n4, message=152
+[RB] rbDeliver(origin=n4, message=152)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=153))
+[RB] new DATA received from sender=n4, origin=n4, message=153
+[RB] rbDeliver(origin=n4, message=153)
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=154))
+[RB] new DATA received from sender=n1, origin=n1, message=154
+[RB] rbDeliver(origin=n1, message=154)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=155))
+[RB] new DATA received from sender=n3, origin=n3, message=155
+[RB] rbDeliver(origin=n3, message=155)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=156))
+[RB] new DATA received from sender=n4, origin=n4, message=156
+[RB] rbDeliver(origin=n4, message=156)
+[APP] rbBcast(157)
+[RB] rbBroadcast(157) -> bebBroadcast(rbData(n0, 157))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=157))
+[RB] new DATA received from sender=n0, origin=n0, message=157
+[RB] rbDeliver(origin=n0, message=157)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 157})
+[APP] rbBcast(158)
+[RB] rbBroadcast(158) -> bebBroadcast(rbData(n0, 158))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=158))
+[RB] new DATA received from sender=n0, origin=n0, message=158
+[RB] rbDeliver(origin=n0, message=158)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 158})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=159))
+[RB] new DATA received from sender=n1, origin=n1, message=159
+[RB] rbDeliver(origin=n1, message=159)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=160))
+[RB] new DATA received from sender=n4, origin=n4, message=160
+[RB] rbDeliver(origin=n4, message=160)
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=161))
+[RB] new DATA received from sender=n1, origin=n1, message=161
+[RB] rbDeliver(origin=n1, message=161)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=162))
+[RB] new DATA received from sender=n3, origin=n3, message=162
+[RB] rbDeliver(origin=n3, message=162)
+[APP] rbBcast(163)
+[RB] rbBroadcast(163) -> bebBroadcast(rbData(n0, 163))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=163))
+[RB] new DATA received from sender=n0, origin=n0, message=163
+[RB] rbDeliver(origin=n0, message=163)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 163})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=164))
+[RB] new DATA received from sender=n1, origin=n1, message=164
+[RB] rbDeliver(origin=n1, message=164)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=165))
+[RB] new DATA received from sender=n3, origin=n3, message=165
+[RB] rbDeliver(origin=n3, message=165)
+[APP] rbBcast(166)
+[RB] rbBroadcast(166) -> bebBroadcast(rbData(n0, 166))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=166))
+[RB] new DATA received from sender=n0, origin=n0, message=166
+[RB] rbDeliver(origin=n0, message=166)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 166})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=167))
+[RB] new DATA received from sender=n1, origin=n1, message=167
+[RB] rbDeliver(origin=n1, message=167)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=168))
+[RB] new DATA received from sender=n2, origin=n2, message=168
+[RB] rbDeliver(origin=n2, message=168)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=169))
+[RB] new DATA received from sender=n3, origin=n3, message=169
+[RB] rbDeliver(origin=n3, message=169)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=170))
+[RB] new DATA received from sender=n4, origin=n4, message=170
+[RB] rbDeliver(origin=n4, message=170)
+[APP] rbBcast(171)
+[RB] rbBroadcast(171) -> bebBroadcast(rbData(n0, 171))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=171))
+[RB] new DATA received from sender=n0, origin=n0, message=171
+[RB] rbDeliver(origin=n0, message=171)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 171})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=172))
+[RB] new DATA received from sender=n1, origin=n1, message=172
+[RB] rbDeliver(origin=n1, message=172)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=173))
+[RB] new DATA received from sender=n2, origin=n2, message=173
+[RB] rbDeliver(origin=n2, message=173)
+[APP] rbBcast(174)
+[RB] rbBroadcast(174) -> bebBroadcast(rbData(n0, 174))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=174))
+[RB] new DATA received from sender=n0, origin=n0, message=174
+[RB] rbDeliver(origin=n0, message=174)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 174})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=175))
+[RB] new DATA received from sender=n1, origin=n1, message=175
+[RB] rbDeliver(origin=n1, message=175)
+[APP] rbBcast(176)
+[RB] rbBroadcast(176) -> bebBroadcast(rbData(n0, 176))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=176))
+[RB] new DATA received from sender=n0, origin=n0, message=176
+[RB] rbDeliver(origin=n0, message=176)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 176})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=177))
+[RB] new DATA received from sender=n1, origin=n1, message=177
+[RB] rbDeliver(origin=n1, message=177)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=178))
+[RB] new DATA received from sender=n2, origin=n2, message=178
+[RB] rbDeliver(origin=n2, message=178)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=179))
+[RB] new DATA received from sender=n3, origin=n3, message=179
+[RB] rbDeliver(origin=n3, message=179)
+[APP] rbBcast(180)
+[RB] rbBroadcast(180) -> bebBroadcast(rbData(n0, 180))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=180))
+[RB] new DATA received from sender=n0, origin=n0, message=180
+[RB] rbDeliver(origin=n0, message=180)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 180})
+[APP] rbBcast(181)
+[RB] rbBroadcast(181) -> bebBroadcast(rbData(n0, 181))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=181))
+[RB] new DATA received from sender=n0, origin=n0, message=181
+[RB] rbDeliver(origin=n0, message=181)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 181})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=182))
+[RB] new DATA received from sender=n1, origin=n1, message=182
+[RB] rbDeliver(origin=n1, message=182)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=183))
+[RB] new DATA received from sender=n2, origin=n2, message=183
+[RB] rbDeliver(origin=n2, message=183)
+[APP] rbBcast(184)
+[RB] rbBroadcast(184) -> bebBroadcast(rbData(n0, 184))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=184))
+[RB] new DATA received from sender=n0, origin=n0, message=184
+[RB] rbDeliver(origin=n0, message=184)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 184})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=185))
+[RB] new DATA received from sender=n1, origin=n1, message=185
+[RB] rbDeliver(origin=n1, message=185)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=186))
+[RB] new DATA received from sender=n2, origin=n2, message=186
+[RB] rbDeliver(origin=n2, message=186)
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=187))
+[RB] new DATA received from sender=n1, origin=n1, message=187
+[RB] rbDeliver(origin=n1, message=187)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=188))
+[RB] new DATA received from sender=n2, origin=n2, message=188
+[RB] rbDeliver(origin=n2, message=188)
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=189))
+[RB] new DATA received from sender=n3, origin=n3, message=189
+[RB] rbDeliver(origin=n3, message=189)
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=190))
+[RB] new DATA received from sender=n4, origin=n4, message=190
+[RB] rbDeliver(origin=n4, message=190)
+[APP] rbBcast(191)
+[RB] rbBroadcast(191) -> bebBroadcast(rbData(n0, 191))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=191))
+[RB] new DATA received from sender=n0, origin=n0, message=191
+[RB] rbDeliver(origin=n0, message=191)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 191})
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=192))
+[RB] new DATA received from sender=n1, origin=n1, message=192
+[RB] rbDeliver(origin=n1, message=192)

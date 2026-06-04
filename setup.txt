@@ -1,0 +1,35 @@
+# Quick final checklist before presenting
+
+1. Open WSL.
+2. Run:
+
+cd ~/dist-sys-rb
+
+3. Run:
+
+chmod +x run-node.sh
+
+4. Run the demo command:
+
+-- SANITY CHECK:
+./maelstrom/maelstrom test -w broadcast --bin ./run-node.sh --node-count 1 --time-limit 5 --rate 5
+
+-- Small readable distributed test:
+./maelstrom/maelstrom test -w broadcast --bin ./run-node.sh --node-count 3 --time-limit 5 --rate 2 --latency 10 --log-stderr
+
+-- Normal run:
+./maelstrom/maelstrom test -w broadcast --bin ./run-node.sh --node-count 5 --time-limit 10 --rate 5
+
+-- Demo run:
+./maelstrom/maelstrom test -w broadcast --bin ./run-node.sh --node-count 5 --time-limit 15 --rate 10 --latency 10 --log-stderr
+
+-- Crash run:
+./maelstrom/maelstrom test -w broadcast --bin ./run-node.sh --node-count 5 --time-limit 20 --rate 5 --latency 10 --nemesis partition --nemesis-interval 5
+
+5. Look for:
+
+Everything looks good!
+
+6. If needed, open the visual results:
+
+./maelstrom/maelstrom serve

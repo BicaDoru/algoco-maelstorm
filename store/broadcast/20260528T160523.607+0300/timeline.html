@@ -1,0 +1,535 @@
+<html><head><style>.ops        { position: absolute; }
+.op         { position: absolute; padding: 2px; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); transition: all 0.3s cubic-bezier(.25,.8,.25,1); overflow: hidden; }
+.op.invoke  { background: #eeeeee; }
+.op.ok      { background: #6DB6FE; }
+.op.info    { background: #FFAA26; }
+.op.fail    { background: #FEB5DA; }
+.op:target  { box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22); }
+</style></head><body><div><a href="/">jepsen</a> / <a href="/files/broadcast">broadcast</a> / <a href="/files/broadcast/20260528T160523.607+0300">20260528T160523.607+0300</a> / <a href="/files/broadcast/20260528T160523.607+0300/">independent</a> / <a href="/files/broadcast/20260528T160523.607+0300/independent/"></a></div><h1>broadcast key </h1><div class="ops"><a href="#i1"><div class="op ok" id="i1" style="width:100;left:0;top:0;height:16" title="Dur: 7 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:23.632Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 1
+ :value []}">0 read <br />[]</div></a><a href="#i3"><div class="op ok" id="i3" style="width:100;left:106;top:32;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:23.688Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 3
+ :value []}">1 read <br />[]</div></a><a href="#i6"><div class="op ok" id="i6" style="width:100;left:212;top:64;height:32" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:23.900Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :broadcast
+ :index 6
+ :value 0}">2 broadcast 0</div></a><a href="#i7"><div class="op ok" id="i7" style="width:100;left:318;top:80;height:32" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:23.904Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :broadcast
+ :index 7
+ :value 1}">3 broadcast 1</div></a><a href="#i9"><div class="op ok" id="i9" style="width:100;left:424;top:128;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:24.097Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :read
+ :index 9
+ :value [0 1]}">4 read <br />[0 1]</div></a><a href="#i11"><div class="op ok" id="i11" style="width:100;left:0;top:160;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:24.258Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :broadcast
+ :index 11
+ :value 2}">0 broadcast 2</div></a><a href="#i13"><div class="op ok" id="i13" style="width:100;left:0;top:192;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:24.639Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :broadcast
+ :index 13
+ :value 3}">0 broadcast 3</div></a><a href="#i15"><div class="op ok" id="i15" style="width:100;left:106;top:224;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:24.785Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 15
+ :value [0 1 2 3]}">1 read <br />[0 1 2 3]</div></a><a href="#i17"><div class="op ok" id="i17" style="width:100;left:212;top:256;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:25.117Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :read
+ :index 17
+ :value [0 1 2 3]}">2 read <br />[0 1 2 3]</div></a><a href="#i19"><div class="op ok" id="i19" style="width:100;left:318;top:288;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:25.174Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :read
+ :index 19
+ :value [0 1 2 3]}">3 read <br />[0 1 2 3]</div></a><a href="#i21"><div class="op ok" id="i21" style="width:100;left:424;top:320;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:25.303Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :read
+ :index 21
+ :value [0 1 2 3]}">4 read <br />[0 1 2 3]</div></a><a href="#i23"><div class="op ok" id="i23" style="width:100;left:0;top:352;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:25.376Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :broadcast
+ :index 23
+ :value 4}">0 broadcast 4</div></a><a href="#i25"><div class="op ok" id="i25" style="width:100;left:0;top:384;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:25.627Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :broadcast
+ :index 25
+ :value 5}">0 broadcast 5</div></a><a href="#i27"><div class="op ok" id="i27" style="width:100;left:106;top:416;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:25.662Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :broadcast
+ :index 27
+ :value 6}">1 broadcast 6</div></a><a href="#i29"><div class="op ok" id="i29" style="width:100;left:212;top:448;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:25.672Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :read
+ :index 29
+ :value [0 1 2 3 4 5 6]}">2 read <br />[0 1 2 3 4 5 6]</div></a><a href="#i31"><div class="op ok" id="i31" style="width:100;left:318;top:480;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:26.051Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :broadcast
+ :index 31
+ :value 7}">3 broadcast 7</div></a><a href="#i33"><div class="op ok" id="i33" style="width:100;left:424;top:512;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:26.359Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :read
+ :index 33
+ :value [0 1 2 3 4 5 6 7]}">4 read <br />[0 1 2 3 4 5 6 7]</div></a><a href="#i36"><div class="op ok" id="i36" style="width:100;left:106;top:560;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:26.518Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 36
+ :value [0 1 2 3 4 5 6 7]}">1 read <br />[0 1 2 3 4 5 6 7]</div></a><a href="#i37"><div class="op ok" id="i37" style="width:100;left:0;top:544;height:48" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:26.519Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :broadcast
+ :index 37
+ :value 8}">0 broadcast 8</div></a><a href="#i39"><div class="op ok" id="i39" style="width:100;left:106;top:608;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:26.828Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 39
+ :value [0 1 2 3 4 5 6 7 8]}">1 read <br />[0 1 2 3 4 5 6 7 8]</div></a><a href="#i41"><div class="op ok" id="i41" style="width:100;left:212;top:640;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:26.842Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :read
+ :index 41
+ :value [0 1 2 3 4 5 6 7 8]}">2 read <br />[0 1 2 3 4 5 6 7 8]</div></a><a href="#i43"><div class="op ok" id="i43" style="width:100;left:318;top:672;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:26.900Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :read
+ :index 43
+ :value [0 1 2 3 4 5 6 7 8]}">3 read <br />[0 1 2 3 4 5 6 7 8]</div></a><a href="#i45"><div class="op ok" id="i45" style="width:100;left:424;top:704;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:27.095Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :read
+ :index 45
+ :value [0 1 2 3 4 5 6 7 8]}">4 read <br />[0 1 2 3 4 5 6 7 8]</div></a><a href="#i47"><div class="op ok" id="i47" style="width:100;left:0;top:736;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:27.465Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :broadcast
+ :index 47
+ :value 9}">0 broadcast 9</div></a><a href="#i49"><div class="op ok" id="i49" style="width:100;left:0;top:768;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:27.517Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :broadcast
+ :index 49
+ :value 10}">0 broadcast 10</div></a><a href="#i51"><div class="op ok" id="i51" style="width:100;left:106;top:800;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:27.789Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 51
+ :value [0 1 2 3 4 5 6 7 8 9 10]}">1 read <br />[0 1 2 3 4 5 6 7 8 9 10]</div></a><a href="#i53"><div class="op ok" id="i53" style="width:100;left:212;top:832;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:27.938Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :read
+ :index 53
+ :value [0 1 2 3 4 5 6 7 8 9 10]}">2 read <br />[0 1 2 3 4 5 6 7 8 9 10]</div></a><a href="#i55"><div class="op ok" id="i55" style="width:100;left:318;top:864;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:28.123Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :broadcast
+ :index 55
+ :value 11}">3 broadcast 11</div></a><a href="#i57"><div class="op ok" id="i57" style="width:100;left:424;top:896;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:28.184Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :read
+ :index 57
+ :value [0 1 2 3 4 5 6 7 8 9 10 11]}">4 read <br />[0 1 2 3 4 5 6 7 8 9 10 11]</div></a><a href="#i59"><div class="op ok" id="i59" style="width:100;left:0;top:928;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:28.296Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :broadcast
+ :index 59
+ :value 12}">0 broadcast 12</div></a><a href="#i61"><div class="op ok" id="i61" style="width:100;left:0;top:960;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:28.611Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 61
+ :value [0 1 2 3 4 5 6 7 8 9 10 11 12]}">0 read <br />[0 1 2 3 4 5 6 7 8 9 10 11 12]</div></a><a href="#i63"><div class="op ok" id="i63" style="width:100;left:106;top:992;height:16" title="Dur: 1 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:28.990Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 63
+ :value [0 1 2 3 4 5 6 7 8 9 10 11 12]}">1 read <br />[0 1 2 3 4 5 6 7 8 9 10 11 12]</div></a><a href="#i65"><div class="op ok" id="i65" style="width:100;left:212;top:1024;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:29.357Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :read
+ :index 65
+ :value [0 1 2 3 4 5 6 7 8 9 10 11 12]}">2 read <br />[0 1 2 3 4 5 6 7 8 9 10 11 12]</div></a><a href="#i67"><div class="op ok" id="i67" style="width:100;left:318;top:1056;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:29.627Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :broadcast
+ :index 67
+ :value 13}">3 broadcast 13</div></a><a href="#i69"><div class="op ok" id="i69" style="width:100;left:424;top:1088;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:29.840Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :broadcast
+ :index 69
+ :value 14}">4 broadcast 14</div></a><a href="#i71"><div class="op ok" id="i71" style="width:100;left:0;top:1120;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:30.067Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 71
+ :value [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14]}">0 read <br />[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14]</div></a><a href="#i73"><div class="op ok" id="i73" style="width:100;left:0;top:1152;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:30.339Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 73
+ :value [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14]}">0 read <br />[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14]</div></a><a href="#i75"><div class="op ok" id="i75" style="width:100;left:106;top:1184;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:30.705Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 75
+ :value [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14]}">1 read <br />[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14]</div></a><a href="#i77"><div class="op ok" id="i77" style="width:100;left:212;top:1216;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:30.946Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :read
+ :index 77
+ :value [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14]}">2 read <br />[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14]</div></a><a href="#i79"><div class="op ok" id="i79" style="width:100;left:318;top:1248;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:31.253Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :read
+ :index 79
+ :value [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14]}">3 read <br />[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14]</div></a><a href="#i81"><div class="op ok" id="i81" style="width:100;left:424;top:1280;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:31.378Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :read
+ :index 81
+ :value [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14]}">4 read <br />[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14]</div></a><a href="#i83"><div class="op ok" id="i83" style="width:100;left:0;top:1312;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:31.743Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 83
+ :value [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14]}">0 read <br />[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14]</div></a><a href="#i85"><div class="op ok" id="i85" style="width:100;left:0;top:1344;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:31.853Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 85
+ :value [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14]}">0 read <br />[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14]</div></a><a href="#i87"><div class="op ok" id="i87" style="width:100;left:106;top:1376;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:31.987Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 87
+ :value [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14]}">1 read <br />[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14]</div></a><a href="#i89"><div class="op ok" id="i89" style="width:100;left:212;top:1408;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:32.385Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :broadcast
+ :index 89
+ :value 15}">2 broadcast 15</div></a><a href="#i92"><div class="op ok" id="i92" style="width:100;left:318;top:1440;height:32" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:32.688Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :broadcast
+ :index 92
+ :value 16}">3 broadcast 16</div></a><a href="#i93"><div class="op ok" id="i93" style="width:100;left:424;top:1456;height:32" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:32.689Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :broadcast
+ :index 93
+ :value 17}">4 broadcast 17</div></a><a href="#i95"><div class="op ok" id="i95" style="width:100;left:0;top:1504;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:32.692Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :broadcast
+ :index 95
+ :value 18}">0 broadcast 18</div></a><a href="#i97"><div class="op ok" id="i97" style="width:100;left:0;top:1536;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:32.820Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :broadcast
+ :index 97
+ :value 19}">0 broadcast 19</div></a><a href="#i99"><div class="op ok" id="i99" style="width:100;left:106;top:1568;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:32.925Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :broadcast
+ :index 99
+ :value 20}">1 broadcast 20</div></a><a href="#i101"><div class="op ok" id="i101" style="width:100;left:212;top:1600;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:33.103Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :broadcast
+ :index 101
+ :value 21}">2 broadcast 21</div></a><a href="#i103"><div class="op ok" id="i103" style="width:100;left:318;top:1632;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:33.164Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :read
+ :index 103
+ :value [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21]}">3 read <br />[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21]</div></a><a href="#i105"><div class="op ok" id="i105" style="width:100;left:424;top:1664;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:33.364Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :broadcast
+ :index 105
+ :value 22}">4 broadcast 22</div></a><a href="#i111"><div class="op ok" id="i111" style="width:100;left:318;top:1760;height:16" title="Dur: 1 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:43.369Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :read
+ :index 111
+ :final? true
+ :value [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22]}">3 read <br />[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22]</div></a><a href="#i112"><div class="op ok" id="i112" style="width:100;left:212;top:1696;height:96" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:43.370Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :read
+ :index 112
+ :final? true
+ :value [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22]}">2 read <br />[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22]</div></a><a href="#i113"><div class="op ok" id="i113" style="width:100;left:106;top:1744;height:64" title="Dur: 1 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:43.370Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 113
+ :final? true
+ :value [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22]}">1 read <br />[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22]</div></a><a href="#i114"><div class="op ok" id="i114" style="width:100;left:0;top:1728;height:96" title="Dur: 1 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:43.370Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 114
+ :final? true
+ :value [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22]}">0 read <br />[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22]</div></a><a href="#i115"><div class="op ok" id="i115" style="width:100;left:424;top:1712;height:128" title="Dur: 1 ms
+Err: nil
+Wall-clock Time: 2026-05-28T13:05:43.370Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :read
+ :index 115
+ :final? true
+ :value [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22]}">4 read <br />[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22]</div></a></div></body></html>

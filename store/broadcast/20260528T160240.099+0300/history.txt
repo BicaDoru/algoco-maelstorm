@@ -1,0 +1,54 @@
+0	:invoke	:read	nil
+0	:ok	:read	[]
+0	:invoke	:broadcast	0
+0	:ok	:broadcast	0
+0	:invoke	:read	nil
+0	:ok	:read	[0]
+0	:invoke	:read	nil
+0	:ok	:read	[0]
+0	:invoke	:read	nil
+0	:ok	:read	[0]
+0	:invoke	:read	nil
+0	:ok	:read	[0]
+0	:invoke	:broadcast	1
+0	:ok	:broadcast	1
+0	:invoke	:read	nil
+0	:ok	:read	[0 1]
+0	:invoke	:broadcast	2
+0	:ok	:broadcast	2
+0	:invoke	:read	nil
+0	:ok	:read	[0 1 2]
+0	:invoke	:broadcast	3
+0	:ok	:broadcast	3
+0	:invoke	:read	nil
+0	:ok	:read	[0 1 2 3]
+0	:invoke	:broadcast	4
+0	:ok	:broadcast	4
+0	:invoke	:broadcast	5
+0	:ok	:broadcast	5
+0	:invoke	:read	nil
+0	:ok	:read	[0 1 2 3 4 5]
+0	:invoke	:read	nil
+0	:ok	:read	[0 1 2 3 4 5]
+0	:invoke	:broadcast	6
+0	:ok	:broadcast	6
+0	:invoke	:broadcast	7
+0	:ok	:broadcast	7
+0	:invoke	:read	nil
+0	:ok	:read	[0 1 2 3 4 5 6 7]
+0	:invoke	:broadcast	8
+0	:ok	:broadcast	8
+0	:invoke	:read	nil
+0	:ok	:read	[0 1 2 3 4 5 6 7 8]
+0	:invoke	:broadcast	9
+0	:ok	:broadcast	9
+0	:invoke	:broadcast	10
+0	:ok	:broadcast	10
+0	:invoke	:read	nil
+0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10]
+0	:invoke	:broadcast	11
+0	:ok	:broadcast	11
+0	:invoke	:read	nil
+0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11]
+0	:invoke	:read	nil
+0	:ok	:read	[0 1 2 3 4 5 6 7 8 9 10 11]

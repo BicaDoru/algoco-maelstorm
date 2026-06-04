@@ -1,0 +1,262 @@
+[APP] init node_id=n0, node_ids=['n0', 'n1', 'n2', 'n3', 'n4']
+[APP] topology received: {'n0': ['n3', 'n1'], 'n1': ['n4', 'n2', 'n0'], 'n2': ['n1'], 'n3': ['n0', 'n4'], 'n4': ['n1', 'n3']}
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=0))
+[RB] new DATA received from sender=n2, origin=n2, message=0
+[RB] rbDeliver(origin=n2, message=0)
+[APP] rbBcast(3)
+[RB] rbBroadcast(3) -> bebBroadcast(rbData(n0, 3))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=3))
+[RB] new DATA received from sender=n0, origin=n0, message=3
+[RB] rbDeliver(origin=n0, message=3)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 3})
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=5))
+[RB] new DATA received from sender=n2, origin=n2, message=5
+[RB] rbDeliver(origin=n2, message=5)
+[APP] rbBcast(7)
+[RB] rbBroadcast(7) -> bebBroadcast(rbData(n0, 7))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=7))
+[RB] new DATA received from sender=n0, origin=n0, message=7
+[RB] rbDeliver(origin=n0, message=7)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 7})
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=9))
+[RB] new DATA received from sender=n2, origin=n2, message=9
+[RB] rbDeliver(origin=n2, message=9)
+[PFD] crash detected: n1
+[PFD] crash detected: n3
+[PFD] crash detected: n4
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=13))
+[RB] new DATA received from sender=n2, origin=n2, message=13
+[RB] rbDeliver(origin=n2, message=13)
+[APP] rbBcast(15)
+[RB] rbBroadcast(15) -> bebBroadcast(rbData(n0, 15))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=15))
+[RB] new DATA received from sender=n0, origin=n0, message=15
+[RB] rbDeliver(origin=n0, message=15)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 15})
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=17))
+[RB] new DATA received from sender=n2, origin=n2, message=17
+[RB] rbDeliver(origin=n2, message=17)
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=19))
+[RB] new DATA received from sender=n2, origin=n2, message=19
+[RB] rbDeliver(origin=n2, message=19)
+[BEB] bebDeliver(sender=n1, rbData(origin=n2, message=19))
+[RB] duplicate ignored: origin=n2, message=19, sender=n1
+[BEB] bebDeliver(sender=n3, rbData(origin=n2, message=19))
+[RB] duplicate ignored: origin=n2, message=19, sender=n3
+[BEB] bebDeliver(sender=n4, rbData(origin=n2, message=19))
+[RB] duplicate ignored: origin=n2, message=19, sender=n4
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=20))
+[RB] new DATA received from sender=n4, origin=n4, message=20
+[RB] rbDeliver(origin=n4, message=20)
+[RB] origin n4 already suspected crashed; rebroadcasting message=20
+[BEB] bebDeliver(sender=n0, rbData(origin=n4, message=20))
+[RB] duplicate ignored: origin=n4, message=20, sender=n0
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n4', 'message': 20})
+[BEB] bebDeliver(sender=n2, rbData(origin=n4, message=20))
+[RB] duplicate ignored: origin=n4, message=20, sender=n2
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=21))
+[RB] new DATA received from sender=n3, origin=n3, message=21
+[RB] rbDeliver(origin=n3, message=21)
+[RB] origin n3 already suspected crashed; rebroadcasting message=21
+[BEB] bebDeliver(sender=n0, rbData(origin=n3, message=21))
+[RB] duplicate ignored: origin=n3, message=21, sender=n0
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n3', 'message': 21})
+[BEB] bebDeliver(sender=n2, rbData(origin=n3, message=21))
+[RB] duplicate ignored: origin=n3, message=21, sender=n2
+[APP] rbBcast(22)
+[RB] rbBroadcast(22) -> bebBroadcast(rbData(n0, 22))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=22))
+[RB] new DATA received from sender=n0, origin=n0, message=22
+[RB] rbDeliver(origin=n0, message=22)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 22})
+[BEB] bebDeliver(sender=n1, rbData(origin=n0, message=22))
+[RB] duplicate ignored: origin=n0, message=22, sender=n1
+[BEB] bebDeliver(sender=n3, rbData(origin=n0, message=22))
+[RB] duplicate ignored: origin=n0, message=22, sender=n3
+[BEB] bebDeliver(sender=n4, rbData(origin=n0, message=22))
+[RB] duplicate ignored: origin=n0, message=22, sender=n4
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=23))
+[RB] new DATA received from sender=n1, origin=n1, message=23
+[RB] rbDeliver(origin=n1, message=23)
+[RB] origin n1 already suspected crashed; rebroadcasting message=23
+[BEB] bebDeliver(sender=n0, rbData(origin=n1, message=23))
+[RB] duplicate ignored: origin=n1, message=23, sender=n0
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n1', 'message': 23})
+[BEB] bebDeliver(sender=n2, rbData(origin=n1, message=23))
+[RB] duplicate ignored: origin=n1, message=23, sender=n2
+[BEB] bebDeliver(sender=n2, rbData(origin=n2, message=24))
+[RB] new DATA received from sender=n2, origin=n2, message=24
+[RB] rbDeliver(origin=n2, message=24)
+[BEB] bebDeliver(sender=n3, rbData(origin=n2, message=24))
+[RB] duplicate ignored: origin=n2, message=24, sender=n3
+[BEB] bebDeliver(sender=n1, rbData(origin=n2, message=24))
+[RB] duplicate ignored: origin=n2, message=24, sender=n1
+[BEB] bebDeliver(sender=n4, rbData(origin=n2, message=24))
+[RB] duplicate ignored: origin=n2, message=24, sender=n4
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=25))
+[RB] new DATA received from sender=n3, origin=n3, message=25
+[RB] rbDeliver(origin=n3, message=25)
+[RB] origin n3 already suspected crashed; rebroadcasting message=25
+[BEB] bebDeliver(sender=n0, rbData(origin=n3, message=25))
+[RB] duplicate ignored: origin=n3, message=25, sender=n0
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n3', 'message': 25})
+[BEB] bebDeliver(sender=n2, rbData(origin=n3, message=25))
+[RB] duplicate ignored: origin=n3, message=25, sender=n2
+[APP] rbBcast(26)
+[RB] rbBroadcast(26) -> bebBroadcast(rbData(n0, 26))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=26))
+[RB] new DATA received from sender=n0, origin=n0, message=26
+[RB] rbDeliver(origin=n0, message=26)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 26})
+[BEB] bebDeliver(sender=n4, rbData(origin=n0, message=26))
+[RB] duplicate ignored: origin=n0, message=26, sender=n4
+[BEB] bebDeliver(sender=n3, rbData(origin=n0, message=26))
+[RB] duplicate ignored: origin=n0, message=26, sender=n3
+[BEB] bebDeliver(sender=n1, rbData(origin=n0, message=26))
+[RB] duplicate ignored: origin=n0, message=26, sender=n1
+[APP] rbBcast(27)
+[RB] rbBroadcast(27) -> bebBroadcast(rbData(n0, 27))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=27))
+[RB] new DATA received from sender=n0, origin=n0, message=27
+[RB] rbDeliver(origin=n0, message=27)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 27})
+[BEB] bebDeliver(sender=n1, rbData(origin=n0, message=27))
+[RB] duplicate ignored: origin=n0, message=27, sender=n1
+[BEB] bebDeliver(sender=n3, rbData(origin=n0, message=27))
+[RB] duplicate ignored: origin=n0, message=27, sender=n3
+[BEB] bebDeliver(sender=n4, rbData(origin=n0, message=27))
+[RB] duplicate ignored: origin=n0, message=27, sender=n4
+[APP] rbBcast(28)
+[RB] rbBroadcast(28) -> bebBroadcast(rbData(n0, 28))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=28))
+[RB] new DATA received from sender=n0, origin=n0, message=28
+[RB] rbDeliver(origin=n0, message=28)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 28})
+[BEB] bebDeliver(sender=n1, rbData(origin=n0, message=28))
+[RB] duplicate ignored: origin=n0, message=28, sender=n1
+[BEB] bebDeliver(sender=n4, rbData(origin=n0, message=28))
+[RB] duplicate ignored: origin=n0, message=28, sender=n4
+[BEB] bebDeliver(sender=n3, rbData(origin=n0, message=28))
+[RB] duplicate ignored: origin=n0, message=28, sender=n3
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=29))
+[RB] new DATA received from sender=n1, origin=n1, message=29
+[RB] rbDeliver(origin=n1, message=29)
+[RB] origin n1 already suspected crashed; rebroadcasting message=29
+[BEB] bebDeliver(sender=n0, rbData(origin=n1, message=29))
+[RB] duplicate ignored: origin=n1, message=29, sender=n0
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n1', 'message': 29})
+[BEB] bebDeliver(sender=n2, rbData(origin=n1, message=29))
+[RB] duplicate ignored: origin=n1, message=29, sender=n2
+[BEB] bebDeliver(sender=n4, rbData(origin=n4, message=30))
+[RB] new DATA received from sender=n4, origin=n4, message=30
+[RB] rbDeliver(origin=n4, message=30)
+[RB] origin n4 already suspected crashed; rebroadcasting message=30
+[BEB] bebDeliver(sender=n0, rbData(origin=n4, message=30))
+[RB] duplicate ignored: origin=n4, message=30, sender=n0
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n4', 'message': 30})
+[BEB] bebDeliver(sender=n2, rbData(origin=n4, message=30))
+[RB] duplicate ignored: origin=n4, message=30, sender=n2
+[APP] rbBcast(31)
+[RB] rbBroadcast(31) -> bebBroadcast(rbData(n0, 31))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=31))
+[RB] new DATA received from sender=n0, origin=n0, message=31
+[RB] rbDeliver(origin=n0, message=31)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 31})
+[BEB] bebDeliver(sender=n4, rbData(origin=n0, message=31))
+[RB] duplicate ignored: origin=n0, message=31, sender=n4
+[BEB] bebDeliver(sender=n3, rbData(origin=n0, message=31))
+[RB] duplicate ignored: origin=n0, message=31, sender=n3
+[BEB] bebDeliver(sender=n1, rbData(origin=n0, message=31))
+[RB] duplicate ignored: origin=n0, message=31, sender=n1
+[APP] rbBcast(32)
+[RB] rbBroadcast(32) -> bebBroadcast(rbData(n0, 32))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=32))
+[RB] new DATA received from sender=n0, origin=n0, message=32
+[RB] rbDeliver(origin=n0, message=32)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 32})
+[BEB] bebDeliver(sender=n1, rbData(origin=n0, message=32))
+[RB] duplicate ignored: origin=n0, message=32, sender=n1
+[BEB] bebDeliver(sender=n3, rbData(origin=n0, message=32))
+[RB] duplicate ignored: origin=n0, message=32, sender=n3
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=33))
+[RB] new DATA received from sender=n1, origin=n1, message=33
+[RB] rbDeliver(origin=n1, message=33)
+[RB] origin n1 already suspected crashed; rebroadcasting message=33
+[BEB] bebDeliver(sender=n0, rbData(origin=n1, message=33))
+[RB] duplicate ignored: origin=n1, message=33, sender=n0
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n1', 'message': 33})
+[BEB] bebDeliver(sender=n1, rbData(origin=n2, message=34))
+[RB] new DATA received from sender=n1, origin=n2, message=34
+[RB] rbDeliver(origin=n2, message=34)
+[BEB] bebDeliver(sender=n3, rbData(origin=n2, message=34))
+[RB] duplicate ignored: origin=n2, message=34, sender=n3
+[APP] rbBcast(35)
+[RB] rbBroadcast(35) -> bebBroadcast(rbData(n0, 35))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=35))
+[RB] new DATA received from sender=n0, origin=n0, message=35
+[RB] rbDeliver(origin=n0, message=35)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 35})
+[BEB] bebDeliver(sender=n1, rbData(origin=n0, message=35))
+[RB] duplicate ignored: origin=n0, message=35, sender=n1
+[BEB] bebDeliver(sender=n3, rbData(origin=n0, message=35))
+[RB] duplicate ignored: origin=n0, message=35, sender=n3
+[APP] rbBcast(36)
+[RB] rbBroadcast(36) -> bebBroadcast(rbData(n0, 36))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=36))
+[RB] new DATA received from sender=n0, origin=n0, message=36
+[RB] rbDeliver(origin=n0, message=36)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 36})
+[BEB] bebDeliver(sender=n1, rbData(origin=n0, message=36))
+[RB] duplicate ignored: origin=n0, message=36, sender=n1
+[BEB] bebDeliver(sender=n3, rbData(origin=n0, message=36))
+[RB] duplicate ignored: origin=n0, message=36, sender=n3
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=37))
+[RB] new DATA received from sender=n1, origin=n1, message=37
+[RB] rbDeliver(origin=n1, message=37)
+[RB] origin n1 already suspected crashed; rebroadcasting message=37
+[BEB] bebDeliver(sender=n0, rbData(origin=n1, message=37))
+[RB] duplicate ignored: origin=n1, message=37, sender=n0
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n1', 'message': 37})
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=38))
+[RB] new DATA received from sender=n3, origin=n3, message=38
+[RB] rbDeliver(origin=n3, message=38)
+[RB] origin n3 already suspected crashed; rebroadcasting message=38
+[BEB] bebDeliver(sender=n0, rbData(origin=n3, message=38))
+[RB] duplicate ignored: origin=n3, message=38, sender=n0
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n3', 'message': 38})
+[APP] rbBcast(39)
+[RB] rbBroadcast(39) -> bebBroadcast(rbData(n0, 39))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=39))
+[RB] new DATA received from sender=n0, origin=n0, message=39
+[RB] rbDeliver(origin=n0, message=39)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 39})
+[BEB] bebDeliver(sender=n1, rbData(origin=n0, message=39))
+[RB] duplicate ignored: origin=n0, message=39, sender=n1
+[BEB] bebDeliver(sender=n3, rbData(origin=n0, message=39))
+[RB] duplicate ignored: origin=n0, message=39, sender=n3
+[BEB] bebDeliver(sender=n1, rbData(origin=n1, message=40))
+[RB] new DATA received from sender=n1, origin=n1, message=40
+[RB] rbDeliver(origin=n1, message=40)
+[RB] origin n1 already suspected crashed; rebroadcasting message=40
+[BEB] bebDeliver(sender=n0, rbData(origin=n1, message=40))
+[RB] duplicate ignored: origin=n1, message=40, sender=n0
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n1', 'message': 40})
+[BEB] bebDeliver(sender=n3, rbData(origin=n3, message=41))
+[RB] new DATA received from sender=n3, origin=n3, message=41
+[RB] rbDeliver(origin=n3, message=41)
+[RB] origin n3 already suspected crashed; rebroadcasting message=41
+[BEB] bebDeliver(sender=n0, rbData(origin=n3, message=41))
+[RB] duplicate ignored: origin=n3, message=41, sender=n0
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n3', 'message': 41})
+[APP] rbBcast(43)
+[RB] rbBroadcast(43) -> bebBroadcast(rbData(n0, 43))
+[BEB] bebDeliver(sender=n0, rbData(origin=n0, message=43))
+[RB] new DATA received from sender=n0, origin=n0, message=43
+[RB] rbDeliver(origin=n0, message=43)
+[BEB] bebBroadcast({'type': 'rb_data', 'origin': 'n0', 'message': 43})
+[BEB] bebDeliver(sender=n3, rbData(origin=n0, message=43))
+[RB] duplicate ignored: origin=n0, message=43, sender=n3
+[BEB] bebDeliver(sender=n1, rbData(origin=n0, message=43))
+[RB] duplicate ignored: origin=n0, message=43, sender=n1
+[BEB] bebDeliver(sender=n4, rbData(origin=n0, message=43))
+[RB] duplicate ignored: origin=n0, message=43, sender=n4

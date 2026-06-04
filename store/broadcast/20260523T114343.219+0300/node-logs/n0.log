@@ -1,0 +1,8 @@
+[INIT] node_id=n0, node_ids=['n0']
+[TOPOLOGY] received topology: {'n0': []}
+[APP] received broadcast request for message=0
+[APP] received broadcast request for message=1
+[APP] received broadcast request for message=2
+[APP] received broadcast request for message=3
+[APP] received broadcast request for message=4
+[APP] received broadcast request for message=5

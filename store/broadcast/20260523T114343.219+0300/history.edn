@@ -1,0 +1,42 @@
+{:index 0, :time 24222884, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1, :time 32871701, :type :ok, :process 0, :f :read, :value []}
+{:index 2, :time 355266194, :type :invoke, :process 0, :f :read, :value nil}
+{:index 3, :time 359623847, :type :ok, :process 0, :f :read, :value []}
+{:index 4, :time 463093704, :type :invoke, :process 0, :f :read, :value nil}
+{:index 5, :time 467540387, :type :ok, :process 0, :f :read, :value []}
+{:index 6, :time 566000328, :type :invoke, :process 0, :f :read, :value nil}
+{:index 7, :time 569981389, :type :ok, :process 0, :f :read, :value []}
+{:index 8, :time 902476042, :type :invoke, :process 0, :f :read, :value nil}
+{:index 9, :time 906205689, :type :ok, :process 0, :f :read, :value []}
+{:index 10, :time 1033470435, :type :invoke, :process 0, :f :broadcast, :value 0}
+{:index 11, :time 1037485923, :type :ok, :process 0, :f :broadcast, :value 0}
+{:index 12, :time 1417772227, :type :invoke, :process 0, :f :broadcast, :value 1}
+{:index 13, :time 1421748703, :type :ok, :process 0, :f :broadcast, :value 1}
+{:index 14, :time 1619561166, :type :invoke, :process 0, :f :broadcast, :value 2}
+{:index 15, :time 1622406698, :type :ok, :process 0, :f :broadcast, :value 2}
+{:index 16, :time 1852677956, :type :invoke, :process 0, :f :broadcast, :value 3}
+{:index 17, :time 1856529484, :type :ok, :process 0, :f :broadcast, :value 3}
+{:index 18, :time 2217580201, :type :invoke, :process 0, :f :read, :value nil}
+{:index 19, :time 2221123085, :type :ok, :process 0, :f :read, :value [0 1 2 3]}
+{:index 20, :time 2528848129, :type :invoke, :process 0, :f :read, :value nil}
+{:index 21, :time 2533681074, :type :ok, :process 0, :f :read, :value [0 1 2 3]}
+{:index 22, :time 2779078654, :type :invoke, :process 0, :f :read, :value nil}
+{:index 23, :time 2783342822, :type :ok, :process 0, :f :read, :value [0 1 2 3]}
+{:index 24, :time 3081502556, :type :invoke, :process 0, :f :broadcast, :value 4}
+{:index 25, :time 3085233427, :type :ok, :process 0, :f :broadcast, :value 4}
+{:index 26, :time 3340626371, :type :invoke, :process 0, :f :read, :value nil}
+{:index 27, :time 3344670359, :type :ok, :process 0, :f :read, :value [0 1 2 3 4]}
+{:index 28, :time 3597234714, :type :invoke, :process 0, :f :read, :value nil}
+{:index 29, :time 3600881238, :type :ok, :process 0, :f :read, :value [0 1 2 3 4]}
+{:index 30, :time 3942146708, :type :invoke, :process 0, :f :read, :value nil}
+{:index 31, :time 3945893807, :type :ok, :process 0, :f :read, :value [0 1 2 3 4]}
+{:index 32, :time 4230065241, :type :invoke, :process 0, :f :broadcast, :value 5}
+{:index 33, :time 4233592452, :type :ok, :process 0, :f :broadcast, :value 5}
+{:index 34, :time 4587352443, :type :invoke, :process 0, :f :read, :value nil}
+{:index 35, :time 4591161849, :type :ok, :process 0, :f :read, :value [0 1 2 3 4 5]}
+{:index 36, :time 4687953558, :type :invoke, :process 0, :f :read, :value nil}
+{:index 37, :time 4691381547, :type :ok, :process 0, :f :read, :value [0 1 2 3 4 5]}
+{:index 38, :time 4845634773, :type :invoke, :process 0, :f :read, :value nil}
+{:index 39, :time 4850372598, :type :ok, :process 0, :f :read, :value [0 1 2 3 4 5]}
+{:index 40, :time 14852409612, :type :invoke, :process 0, :f :read, :value nil, :final? true}
+{:index 41, :time 14859672594, :type :ok, :process 0, :f :read, :value [0 1 2 3 4 5], :final? true}
